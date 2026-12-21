@@ -1,0 +1,2795 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DramaLog — Jurnal & Rekap Drama Pribadimu</title>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Fredoka"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FFFDF9',
+                        warm: '#FAF6F0',
+                        peach: {
+                            50: '#FFF5F2',
+                            100: '#FFE6DE',
+                            200: '#FFCCBC',
+                            400: '#FF8A65',
+                            500: '#FF6E40',
+                            600: '#F4511E',
+                        },
+                        mint: {
+                            50: '#F0FDF9',
+                            100: '#CCFBF1',
+                            200: '#99F6E4',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                        },
+                        lavender: {
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                        },
+                        lemon: {
+                            50: '#FEFCE8',
+                            100: '#FEF9C3',
+                            200: '#FEF08A',
+                            400: '#FACC15',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FFFDF9; }
+        ::-webkit-scrollbar-thumb { background: #FFCCBC; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF8A65; }
+
+        /* Tema Kertas Buku Catatan (Halaman 4) */
+        .paper-plain {
+            background-color: #FFFFFF;
+            color: #1e293b;
+        }
+        .paper-lined {
+            background-color: #FFFDFB;
+            background-image: linear-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 100% 32px;
+            color: #1e293b;
+        }
+        .paper-grid {
+            background-color: #FFFFFF;
+            background-image: 
+                linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+                linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #1e293b;
+        }
+        .paper-pastel {
+            background: linear-gradient(135deg, #FFF5F2 0%, #F0FDF9 50%, #FEFCE8 100%);
+            color: #334155;
+        }
+        .paper-starry {
+            background-color: #171B34;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 20px 30px, #FEF08A, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 70px, #FFFFFF, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #BAE6FD, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 230px 40px, #FDE68A, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 300px 150px, #FFFFFF, rgba(0,0,0,0));
+            background-size: 320px 180px;
+            color: #F8FAFC;
+        }
+        .paper-vintage {
+            background-color: #F6EEDB;
+            background-image: radial-gradient(rgba(180, 140, 90, 0.12) 1px, transparent 0);
+            background-size: 18px 18px;
+            box-shadow: inset 0 0 40px rgba(180, 140, 90, 0.25);
+            color: #422006;
+        }
+
+        /* Animasi Balik Halaman Buku */
+        @keyframes pageFlipNext {
+            0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+            45% { transform: perspective(1200px) rotateY(-18deg) scale(0.98); opacity: 0.65; }
+            100% { transform: perspective(1200px) rotateY(0deg) scale(1); opacity: 1; }
+        }
+        @keyframes pageFlipPrev {
+            0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+            45% { transform: perspective(1200px) rotateY(18deg) scale(0.98); opacity: 0.65; }
+            100% { transform: perspective(1200px) rotateY(0deg) scale(1); opacity: 1; }
+        }
+        .animate-flip-next { animation: pageFlipNext 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .animate-flip-prev { animation: pageFlipPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Stiker Mengambang Tanpa Kotak */
+        .sticker-item {
+            touch-action: none;
+            user-select: none;
+            cursor: grab;
+        }
+        .sticker-item:active {
+            cursor: grabbing;
+        }
+
+        /* Utilitas Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-cream text-slate-700 font-sans antialiased min-h-screen flex flex-col pb-20 md:pb-8 selection:bg-peach-200 selection:text-slate-900">
+
+    <!-- ==================== DEKORASI LATAR PASTEL ==================== -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-peach-200/35 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-28 w-96 h-96 rounded-full bg-mint-200/35 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-lavender-200/30 blur-3xl"></div>
+    </div>
+
+    <!-- ==================== HEADER & NAVIGASI UTAMA ==================== -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-peach-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo(1)" class="flex items-center gap-2.5 group text-left cursor-pointer">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-peach-500 to-amber-400 flex items-center justify-center text-white text-xl shadow-md shadow-peach-200 group-hover:rotate-6 transition-transform">
+                    🎟️
+                </div>
+                <div>
+                    <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-slate-800 block leading-none">
+                        Drama<span class="text-peach-500">Log</span>
+                    </span>
+                    <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">Jurnal &amp; Rekap Drama</span>
+                </div>
+            </button>
+
+            <!-- Navigasi Desktop (5 Halaman) -->
+            <nav class="hidden md:flex items-center gap-1.5 bg-warm p-1.5 rounded-2xl border border-peach-100">
+                <button onclick="navigateTo(1)" id="nav-desk-1" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                    🏠 Beranda
+                </button>
+                <button onclick="navigateTo(2)" id="nav-desk-2" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                    🎬 Daftar Drama
+                </button>
+                <button onclick="navigateTo(3)" id="nav-desk-3" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                    🎡 Spin Drama
+                </button>
+                <button onclick="navigateTo(4)" id="nav-desk-4" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                    📔 Buku Catatan
+                </button>
+                <button onclick="navigateTo(5)" id="nav-desk-5" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer">
+                    📊 Rekap &amp; Statistik
+                </button>
+            </nav>
+
+            <!-- Indikator Tersimpan Otomatis -->
+            <div id="save-indicator" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mint-50 border border-mint-200 text-mint-600 text-xs font-bold shrink-0 transition-all">
+                <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
+                <span id="save-text">Tersimpan otomatis</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NAVIGASI BAWAH MOBILE (5 HALAMAN) ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-peach-100 px-1 py-1.5 shadow-lg">
+        <div class="grid grid-cols-5 gap-1">
+            <button onclick="navigateTo(1)" id="nav-mob-1" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+                <span class="text-base">🏠</span>
+                <span>Beranda</span>
+            </button>
+            <button onclick="navigateTo(2)" id="nav-mob-2" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+                <span class="text-base">🎬</span>
+                <span>Daftar</span>
+            </button>
+            <button onclick="navigateTo(3)" id="nav-mob-3" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+                <span class="text-base">🎡</span>
+                <span>Spin</span>
+            </button>
+            <button onclick="navigateTo(4)" id="nav-mob-4" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+                <span class="text-base">📔</span>
+                <span>Notes</span>
+            </button>
+            <button onclick="navigateTo(5)" id="nav-mob-5" class="nav-mob-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+                <span class="text-base">📊</span>
+                <span>Rekap</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== KONTEN UTAMA (5 HALAMAN) ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+
+        <!-- ============================================================== -->
+        <!-- HALAMAN 1: BERANDA (DASHBOARD)                                 -->
+        <!-- ============================================================== -->
+        <section id="page-1" class="page-section space-y-8">
+            <!-- Hero Header -->
+            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-peach-50 via-white to-mint-50 border-2 border-peach-100 p-6 sm:p-10 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lemon-100 border border-lemon-200 text-amber-800 text-xs font-bold">
+                            <span>✨ Jurnal Tontonan Pribadimu</span>
+                        </div>
+                        <h1 class="font-display font-bold text-3xl sm:text-5xl text-slate-800 leading-tight">
+                            Biar Nggak Lupa Alur &amp; Setiap <span class="text-peach-500">Cerita Seru</span> yang Sudah Kamu Tonton!
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                            Simpan daftar drama favorit, catat pemain &amp; rating pribadimu, putar roda undian kalau bingung mau nonton apa, tulis jurnal estetik di buku catatan, dan pantau statistik maratonmu di satu tempat.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="navigateTo(2)" class="px-6 py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-md shadow-peach-200 transition-all cursor-pointer">
+                                🎬 Buka Daftar Drama
+                            </button>
+                            <button onclick="navigateTo(2); setTimeout(openAddDramaModal, 100);" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-mint-50 text-slate-700 border-2 border-mint-200 font-bold text-sm transition-all cursor-pointer">
+                                + Catat Drama Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Cepat 4 Kartu Angka -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+                        <div onclick="navigateTo(2, 'Semua')" class="cursor-pointer bg-white/90 hover:bg-white p-5 rounded-3xl border border-peach-100 shadow-xs hover:-translate-y-0.5 transition-all">
+                            <div class="w-10 h-10 rounded-2xl bg-peach-100 text-peach-600 flex items-center justify-center text-xl mb-3">🎞️</div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Drama</p>
+                            <p id="home-stat-total" class="font-display font-bold text-3xl text-slate-800 mt-0.5">0</p>
+                        </div>
+                        <div onclick="navigateTo(2, 'Sedang Ditonton')" class="cursor-pointer bg-white/90 hover:bg-white p-5 rounded-3xl border border-amber-200/80 shadow-xs hover:-translate-y-0.5 transition-all">
+                            <div class="w-10 h-10 rounded-2xl bg-lemon-100 text-amber-600 flex items-center justify-center text-xl mb-3">🍿</div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Sedang Ditonton</p>
+                            <p id="home-stat-watching" class="font-display font-bold text-3xl text-amber-600 mt-0.5">0</p>
+                        </div>
+                        <div onclick="navigateTo(2, 'Sudah Selesai')" class="cursor-pointer bg-white/90 hover:bg-white p-5 rounded-3xl border border-mint-200/80 shadow-xs hover:-translate-y-0.5 transition-all">
+                            <div class="w-10 h-10 rounded-2xl bg-mint-100 text-mint-600 flex items-center justify-center text-xl mb-3">✅</div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Sudah Selesai</p>
+                            <p id="home-stat-completed" class="font-display font-bold text-3xl text-mint-600 mt-0.5">0</p>
+                        </div>
+                        <div onclick="navigateTo(2, 'Belum Ditonton')" class="cursor-pointer bg-white/90 hover:bg-white p-5 rounded-3xl border border-lavender-200/80 shadow-xs hover:-translate-y-0.5 transition-all">
+                            <div class="w-10 h-10 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center text-xl mb-3">📌</div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Belum Ditonton</p>
+                            <p id="home-stat-plan" class="font-display font-bold text-3xl text-lavender-600 mt-0.5">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Navigasi Langsung (Shortcut Cards) -->
+            <div class="space-y-4">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">Menu Utama &amp; Pintasan Cepat</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="navigateTo(2)" class="group text-left p-5 rounded-3xl bg-white hover:bg-peach-50/70 border-2 border-peach-100 hover:border-peach-300 transition-all shadow-xs hover:-translate-y-1 cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-peach-100 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">🎬</div>
+                        <h3 class="font-display font-bold text-lg text-slate-800">2. Daftar Drama</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Kelola koleksi drama, poster, rating desimal, pemain utama, &amp; sinopsis pribadimu.</p>
+                    </button>
+
+                    <button onclick="navigateTo(3)" class="group text-left p-5 rounded-3xl bg-white hover:bg-amber-50/70 border-2 border-lemon-200 hover:border-amber-300 transition-all shadow-xs hover:-translate-y-1 cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-lemon-100 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">🎡</div>
+                        <h3 class="font-display font-bold text-lg text-slate-800">3. Spin Drama</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Bingung lanjut nonton apa? Putar roda undian &amp; langsung masukkan ke daftar tontonan!</p>
+                    </button>
+
+                    <button onclick="navigateTo(4)" class="group text-left p-5 rounded-3xl bg-white hover:bg-lavender-50/70 border-2 border-lavender-100 hover:border-lavender-300 transition-all shadow-xs hover:-translate-y-1 cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-lavender-100 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">📔</div>
+                        <h3 class="font-display font-bold text-lg text-slate-800">4. Buku Catatan</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tulis jurnal ala buku interaktif lengkap dengan coretan gambar, stiker kustom, &amp; Voice Note.</p>
+                    </button>
+
+                    <button onclick="navigateTo(5)" class="group text-left p-5 rounded-3xl bg-white hover:bg-mint-50/70 border-2 border-mint-100 hover:border-mint-300 transition-all shadow-xs hover:-translate-y-1 cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-mint-100 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">📊</div>
+                        <h3 class="font-display font-bold text-lg text-slate-800">5. Rekap &amp; Statistik</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Lihat total jam nonton, rata-rata rating, Top 3 aktor/aktris favorit, &amp; persentase genre.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuplikan Drama Terakhir Diperbarui -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">Baru Diperbarui ✨</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Klik kartu di bawah untuk langsung melihat detail &amp; mengingat ceritanya.</p>
+                    </div>
+                    <button onclick="navigateTo(2)" class="text-sm font-bold text-peach-500 hover:text-peach-600 cursor-pointer">
+                        Lihat Semua →
+                    </button>
+                </div>
+                <div id="home-recent-dramas" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- HALAMAN 2: DAFTAR DRAMA                                        -->
+        <!-- ============================================================== -->
+        <section id="page-2" class="page-section hidden space-y-6">
+            <!-- Header & Tombol Aksi + Cadangan Data -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl border border-peach-100 shadow-xs">
+                <div>
+                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Daftar Dramaku 🎬</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Klik kartu drama untuk membuka detail lengkap, pemain, rating, &amp; sinopsis.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openAddDramaModal()" class="px-5 py-3 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-md shadow-peach-200 transition-all cursor-pointer">
+                        + Tambah Drama Baru
+                    </button>
+                    <button onclick="exportBackupData()" class="px-4 py-3 rounded-2xl bg-mint-50 hover:bg-mint-100 text-mint-700 border border-mint-200 font-bold text-xs sm:text-sm transition-all cursor-pointer" title="Unduh salinan data ke perangkat">
+                        💾 Export Backup (.json)
+                    </button>
+                    <label class="px-4 py-3 rounded-2xl bg-lavender-50 hover:bg-lavender-100 text-lavender-700 border border-lavender-200 font-bold text-xs sm:text-sm transition-all cursor-pointer" title="Pulihkan data dari file JSON">
+                        📂 Import Restore (.json)
+                        <input type="file" accept=".json" onchange="importBackupData(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Bar Pencarian, Filter Status, Negara, Genre, & Urutan -->
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-peach-100 shadow-xs space-y-4">
+                <!-- Tab Status -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="setDramaStatusFilter('Semua')" id="tab-status-Semua" class="status-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer">
+                        Semua (<span id="count-Semua">0</span>)
+                    </button>
+                    <button onclick="setDramaStatusFilter('Sedang Ditonton')" id="tab-status-Sedang Ditonton" class="status-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer">
+                        🍿 Sedang Ditonton (<span id="count-Sedang Ditonton">0</span>)
+                    </button>
+                    <button onclick="setDramaStatusFilter('Sudah Selesai')" id="tab-status-Sudah Selesai" class="status-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer">
+                        ✅ Sudah Selesai (<span id="count-Sudah Selesai">0</span>)
+                    </button>
+                    <button onclick="setDramaStatusFilter('Belum Ditonton')" id="tab-status-Belum Ditonton" class="status-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer">
+                        📌 Belum Ditonton (<span id="count-Belum Ditonton">0</span>)
+                    </button>
+                </div>
+
+                <!-- Pencarian & Filter Lanjutan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                    <!-- Cari Judul -->
+                    <div class="lg:col-span-5 relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+                        <input type="text" id="drama-search-input" oninput="renderDramaList()" placeholder="Cari judul drama..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-warm border border-peach-100 focus:border-peach-400 focus:bg-white focus:outline-none text-sm">
+                    </div>
+
+                    <!-- Filter Asal Drama -->
+                    <div class="lg:col-span-2">
+                        <select id="drama-origin-filter" onchange="renderDramaList()" class="w-full px-3.5 py-2.5 rounded-2xl bg-warm border border-peach-100 focus:border-peach-400 focus:bg-white focus:outline-none text-sm font-medium">
+                            <option value="Semua">🌍 Semua Asal</option>
+                            <option value="K-Drama">🇰🇷 K-Drama</option>
+                            <option value="C-Drama">🇨🇳 C-Drama</option>
+                            <option value="J-Drama">🇯🇵 J-Drama</option>
+                            <option value="Thai-Drama">🇹🇭 Thai-Drama</option>
+                            <option value="Barat">🇺🇸 Barat</option>
+                            <option value="Indonesia">🇮🇩 Indonesia</option>
+                            <option value="Lainnya">✨ Lainnya</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Genre -->
+                    <div class="lg:col-span-3">
+                        <select id="drama-genre-filter" onchange="renderDramaList()" class="w-full px-3.5 py-2.5 rounded-2xl bg-warm border border-peach-100 focus:border-peach-400 focus:bg-white focus:outline-none text-sm font-medium">
+                            <option value="Semua">🏷️ Semua Genre</option>
+                        </select>
+                    </div>
+
+                    <!-- Urutan -->
+                    <div class="lg:col-span-2">
+                        <select id="drama-sort-select" onchange="renderDramaList()" class="w-full px-3.5 py-2.5 rounded-2xl bg-warm border border-peach-100 focus:border-peach-400 focus:bg-white focus:outline-none text-sm font-medium">
+                            <option value="newest">🕒 Terbaru</option>
+                            <option value="rating">⭐ Rating Tertinggi</option>
+                            <option value="az">🔤 Judul A–Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Drama Persegi Panjang Besar -->
+            <div id="drama-list-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Diisi via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- HALAMAN 3: RODA SPIN DRAMA                                     -->
+        <!-- ============================================================== -->
+        <section id="page-3" class="page-section hidden space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-lemon-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Roda Spin Drama 🎡</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Bingung mau lanjut nonton drama apa? Masukkan kandidatnya dan biarkan roda memilih!</p>
+                </div>
+                <button onclick="toggleSpinSound()" id="spin-sound-btn" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-lemon-100 hover:bg-lemon-200 text-amber-900 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                    🔊 Suara Roda: Aktif
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- KOLOM KIRI: RODA SPIN KANVAS -->
+                <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-peach-100 shadow-xs flex flex-col items-center text-center space-y-5">
+                    <!-- Penunjuk & Kanvas Roda -->
+                    <div class="relative w-full max-w-[360px] aspect-square flex items-center justify-center">
+                        <!-- Jarum Penunjuk Atas -->
+                        <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
+                            <svg width="36" height="42" viewBox="0 0 36 42" fill="none">
+                                <path d="M18 42L2 10C2 4.47715 6.47715 0 12 0H24C29.5228 0 34 4.47715 34 10L18 42Z" fill="#FF6E40"/>
+                                <circle cx="18" cy="11" r="5" fill="#FFFDF9"/>
+                            </svg>
+                        </div>
+                        <canvas id="spin-wheel-canvas" class="w-full h-full rounded-full shadow-lg border-4 border-peach-100"></canvas>
+                        <!-- Tombol Tengah Roda -->
+                        <button onclick="spinTheWheel()" id="spin-center-btn" class="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white hover:bg-peach-50 border-4 border-peach-500 text-peach-600 font-display font-bold text-sm sm:text-base shadow-xl flex items-center justify-center cursor-pointer active:scale-95 transition-transform z-10">
+                            SPIN!
+                        </button>
+                    </div>
+
+                    <button onclick="spinTheWheel()" id="spin-main-btn" class="w-full max-w-xs py-3.5 rounded-2xl bg-gradient-to-r from-peach-500 to-amber-500 hover:from-peach-600 hover:to-amber-600 text-white font-bold text-base shadow-lg shadow-peach-200 transition-all cursor-pointer">
+                        🎯 Putar Roda Sekarang!
+                    </button>
+
+                    <!-- Kotak Hasil Pemenang Spin -->
+                    <div id="spin-result-box" class="hidden w-full p-5 rounded-3xl bg-gradient-to-br from-mint-50 to-lemon-50 border-2 border-mint-200 text-center space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-mint-100 text-mint-700 text-xs font-bold">🎉 Drama Terpilih!</span>
+                        <h3 id="spin-winner-title" class="font-display font-bold text-2xl text-slate-800">Judul Drama</h3>
+                        <p id="spin-winner-note" class="text-xs text-slate-600 italic hidden"></p>
+                        <div class="pt-1 flex flex-col sm:flex-row gap-2 justify-center">
+                            <button onclick="sendSpinWinnerToPage2()" id="spin-add-p2-btn" class="px-5 py-3 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                                + Masukkan ke Daftar Drama (Halaman 2)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN: KELOLA DAFTAR PILIHAN & MODE SPIN -->
+                <div class="lg:col-span-6 space-y-5">
+                    <!-- Pengaturan Mode Spin -->
+                    <div class="bg-white p-5 rounded-3xl border border-peach-100 shadow-xs space-y-3">
+                        <h2 class="font-display font-bold text-lg text-slate-800">⚙️ Mode Spin</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition-all" id="spin-mode-label-keep">
+                                <input type="radio" name="spinMode" value="keep" onchange="setSpinMode('keep')" class="mt-1 accent-peach-500">
+                                <div>
+                                    <span class="block text-sm font-bold text-slate-800">Simpan di Roda</span>
+                                    <span class="block text-xs text-slate-500 mt-0.5">Judul terpilih tetap ada di roda untuk putaran berikutnya.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition-all" id="spin-mode-label-remove">
+                                <input type="radio" name="spinMode" value="remove" onchange="setSpinMode('remove')" class="mt-1 accent-peach-500">
+                                <div>
+                                    <span class="block text-sm font-bold text-slate-800">Hapus Otomatis</span>
+                                    <span class="block text-xs text-slate-500 mt-0.5">Judul terpilih langsung dihapus dari roda setelah spin.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Form Tambah Drama ke Roda Spin -->
+                    <div class="bg-white p-5 rounded-3xl border border-peach-100 shadow-xs space-y-4">
+                        <h2 class="font-display font-bold text-lg text-slate-800">➕ Tambah Kandidat Drama</h2>
+                        <form onsubmit="addSpinItem(event)" class="space-y-3">
+                            <div>
+                                <input type="text" id="spin-new-title" required placeholder="Judul drama (contoh: Alchemy of Souls)" class="w-full px-4 py-3 rounded-2xl bg-warm border border-peach-100 focus:border-peach-400 focus:bg-white focus:outline-none text-sm">
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="text" id="spin-new-note" placeholder="Catatan kecil opsional (misal: Rekomendasi teman / Romcom)" class="flex-1 px-4 py-3 rounded-2xl bg-warm border border-peach-100 focus:border-peach-400 focus:bg-white focus:outline-none text-sm">
+                                <button type="submit" class="px-6 py-3 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm transition-all cursor-pointer shrink-0">
+                                    Tambah
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Daftar Item di Roda -->
+                        <div class="pt-2">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Daftar di Roda (<span id="spin-item-count">0</span>)</span>
+                            </div>
+                            <div id="spin-items-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                                <!-- Diisi via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- HALAMAN 4: BUKU CATATAN DRAMA (NOTES)                          -->
+        <!-- ============================================================== -->
+        <section id="page-4" class="page-section hidden space-y-6">
+            <!-- Header & Kontrol Pencarian + Tambah Kotak Catatan -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-lavender-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Buku Catatan Drama 📔</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ruang jurnal bebas &amp; terpisah. Klik kotak catatan untuk menulis, menggambar, menempel stiker, atau merekam Voice Note!</p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+                        <input type="text" id="notes-search-input" oninput="renderNotesGrid()" placeholder="Cari judul catatan..." class="w-full sm:w-64 pl-10 pr-4 py-3 rounded-2xl bg-warm border border-lavender-200 focus:border-lavender-500 focus:bg-white focus:outline-none text-sm">
+                    </div>
+                    <button onclick="addNewEmptyNoteBox()" class="px-5 py-3 rounded-2xl bg-lavender-600 hover:bg-lavender-700 text-white font-bold text-sm shadow-md shadow-lavender-200 transition-all cursor-pointer shrink-0">
+                        + Tambah Kotak Catatan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Catatan (Kotak Kosong / Terisi Poster & Judul) -->
+            <div id="notes-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+                <!-- Diisi via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- HALAMAN 5: REKAP & STATISTIK TONTONAN                          -->
+        <!-- ============================================================== -->
+        <section id="page-5" class="page-section hidden space-y-6">
+            <!-- Header & Filter Cakupan Perhitungan -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-mint-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Rekap &amp; Statistik Tontonan 📊</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Dihitung otomatis secara real-time dari data drama yang kamu catat di Halaman 2.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-warm p-1.5 rounded-2xl border border-mint-100 self-start sm:self-auto">
+                    <button onclick="setStatsScope('watched')" id="stats-scope-watched" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">
+                        Selesai &amp; Sedang Nonton
+                    </button>
+                    <button onclick="setStatsScope('completed')" id="stats-scope-completed" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">
+                        Hanya Sudah Selesai
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Kartu Angka Statistik Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-gradient-to-br from-peach-50 to-white p-6 rounded-3xl border-2 border-peach-100 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-peach-600 uppercase tracking-wider">Total Drama Ditonton</span>
+                        <span class="text-2xl">🎬</span>
+                    </div>
+                    <p id="stat-total-dramas" class="font-display font-bold text-4xl text-slate-800 mt-3">0 Drama</p>
+                    <p id="stat-scope-desc" class="text-xs text-slate-500 mt-1">Berdasarkan status Sudah Selesai &amp; Sedang Ditonton</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-mint-50 to-white p-6 rounded-3xl border-2 border-mint-100 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-mint-600 uppercase tracking-wider">Total Jam Nonton</span>
+                        <span class="text-2xl">⏱️</span>
+                    </div>
+                    <p id="stat-total-hours" class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-3">0 Jam 0 Menit</p>
+                    <p class="text-xs text-slate-500 mt-1">Akumulasi durasi total dari seluruh drama</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-lemon-50 to-white p-6 rounded-3xl border-2 border-lemon-200 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Rata-Rata Rating</span>
+                        <span class="text-2xl">⭐</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-3">
+                        <p id="stat-avg-rating" class="font-display font-bold text-4xl text-slate-800">0.0</p>
+                        <span class="text-sm font-bold text-slate-400">/ 10</span>
+                    </div>
+                    <p id="stat-rated-count" class="text-xs text-slate-500 mt-1">Dari 0 drama yang sudah diberi nilai</p>
+                </div>
+            </div>
+
+            <!-- Baris Kedua: Top 3 Aktor/Aktris Favorit & Persentase Genre -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- TOP 3 AKTOR & AKTRIS FAVORIT -->
+                <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-peach-100 shadow-xs space-y-5">
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-800">🏆 Top 3 Aktor &amp; Aktris Favorit</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Otomatis mencocokkan nama pemain yang paling sering muncul di daftar dramamu.</p>
+                    </div>
+                    <div id="stat-top-actors" class="space-y-3.5">
+                        <!-- Diisi via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- PERSENTASE GENRE TONTONAN -->
+                <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-mint-100 shadow-xs space-y-5">
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-800">🎭 Persentase Genre Tontonan</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Distribusi genre dari seluruh drama yang kamu tonton.</p>
+                    </div>
+                    <div id="stat-genre-distribution" class="space-y-3.5">
+                        <!-- Diisi via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 1: TAMBAH DRAMA BARU (HALAMAN 2)                             -->
+    <!-- ================================================================== -->
+    <div id="add-drama-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 border-2 border-peach-200 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-xl text-slate-800">🎬 Tambah Drama Baru</h2>
+                <button onclick="closeAddDramaModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="submitNewDrama(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Judul Drama *</label>
+                    <input type="text" id="new-drama-title" required placeholder="Contoh: Lovely Runner" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-peach-200 focus:border-peach-500 focus:outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Asal Drama</label>
+                        <select id="new-drama-origin" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-peach-200 focus:border-peach-500 focus:outline-none text-sm">
+                            <option value="K-Drama">K-Drama</option>
+                            <option value="C-Drama">C-Drama</option>
+                            <option value="J-Drama">J-Drama</option>
+                            <option value="Thai-Drama">Thai-Drama</option>
+                            <option value="Barat">Barat</option>
+                            <option value="Indonesia">Indonesia</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Status Tontonan</label>
+                        <select id="new-drama-status" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-peach-200 focus:border-peach-500 focus:outline-none text-sm">
+                            <option value="Sedang Ditonton">Sedang Ditonton</option>
+                            <option value="Sudah Selesai">Sudah Selesai</option>
+                            <option value="Belum Ditonton">Belum Ditonton</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Genre (pisahkan dengan koma jika lebih dari satu)</label>
+                    <input type="text" id="new-drama-genre" placeholder="Contoh: Romance, Fantasy, Comedy" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-peach-200 focus:border-peach-500 focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Poster Drama (Opsional — bisa diubah nanti)</label>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="px-3.5 py-2 rounded-xl bg-peach-100 hover:bg-peach-200 text-peach-700 text-xs font-bold cursor-pointer">
+                            📁 Pilih dari File
+                            <input type="file" accept="image/*" onchange="handleNewDramaPosterFile(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="searchGoogleForInput('new-drama-title', 'poster drama')" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer">
+                            🔍 Cari di Google
+                        </button>
+                    </div>
+                    <input type="text" id="new-drama-poster-url" placeholder="Atau tempel URL gambar poster di sini..." class="mt-2 w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs">
+                    <input type="hidden" id="new-drama-poster-base64">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddDramaModal()" class="px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm cursor-pointer">Batal</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-md cursor-pointer">Simpan Drama</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 2: DETAIL LENGKAP DRAMA (HALAMAN 2)                          -->
+    <!-- ================================================================== -->
+    <div id="detail-drama-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-cream rounded-3xl max-w-4xl w-full border-2 border-peach-200 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Header Modal -->
+            <div class="px-5 py-4 bg-white border-b border-peach-100 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-mint-50 text-mint-600 text-xs font-bold">✓ Perubahan Otomatis Tersimpan</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="deleteCurrentDetailDrama()" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">
+                        🗑️ Hapus Drama
+                    </button>
+                    <button onclick="closeDetailDramaModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+                </div>
+            </div>
+
+            <!-- Isi Scrollable Modal Detail -->
+            <div id="detail-drama-body" class="p-5 sm:p-7 overflow-y-auto space-y-6">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 3: EDITOR BUKU CATATAN INTERAKTIF (HALAMAN 4)                -->
+    <!-- ================================================================== -->
+    <div id="book-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-1 sm:p-4 bg-slate-900/70 backdrop-blur-xs">
+        <div class="bg-cream rounded-3xl max-w-5xl w-full border-2 border-lavender-200 shadow-2xl max-h-[95vh] flex flex-col overflow-hidden">
+            <!-- Header Buku Catatan (Judul, Poster Sampul, Hapus Buku, Tutup) -->
+            <div class="px-4 py-3 bg-white border-b border-lavender-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+                    <label class="relative w-11 h-11 rounded-xl overflow-hidden bg-lavender-100 border border-lavender-200 flex items-center justify-center cursor-pointer group shrink-0" title="Ubah poster sampul catatan">
+                        <img id="book-cover-preview" src="" alt="" class="w-full h-full object-cover hidden">
+                        <span id="book-cover-placeholder" class="text-lg">🖼️</span>
+                        <span class="absolute inset-0 bg-black/40 text-white text-[10px] font-bold opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">Ubah</span>
+                        <input type="file" accept="image/*" onchange="uploadBookCoverFile(event)" class="hidden">
+                    </label>
+                    <div class="flex-1">
+                        <input type="text" id="book-title-input" oninput="updateBookTitle(this.value)" placeholder="Ketik Judul Catatan Drama di sini..." class="w-full font-display font-bold text-base sm:text-lg text-slate-800 bg-transparent border-b border-dashed border-lavender-300 focus:border-lavender-600 focus:outline-none pb-0.5">
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span class="text-[11px] text-slate-400">Klik foto di kiri untuk ganti poster dari file</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="deleteCurrentNoteBook()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">
+                        🗑️ Hapus Buku
+                    </button>
+                    <button onclick="closeBookEditor()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+                </div>
+            </div>
+
+            <!-- Toolbar Alat Tulis, Gambar, Stiker, Tema Kertas, & Voice Note -->
+            <div class="px-4 py-2.5 bg-warm border-b border-lavender-100 flex flex-wrap items-center gap-2 text-xs">
+                <!-- Mode Interaksi Halaman -->
+                <div class="flex items-center bg-white p-1 rounded-xl border border-lavender-200">
+                    <button onclick="setBookTool('text')" id="book-tool-text" class="px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer">✍️ Ketik &amp; Stiker</button>
+                    <button onclick="setBookTool('draw')" id="book-tool-draw" class="px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer">🎨 Gambar / Coret</button>
+                </div>
+
+                <!-- Kontrol Kuas Gambar (Muncul/aktif saat mode draw atau selalu cepat diakses) -->
+                <div id="draw-controls" class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-lavender-200">
+                    <input type="color" id="draw-color" value="#FF6E40" class="w-6 h-6 rounded cursor-pointer border-0" title="Warna Kuas">
+                    <select id="draw-size" class="bg-transparent font-bold text-slate-700 focus:outline-none">
+                        <option value="2">Tipis</option>
+                        <option value="4" selected>Sedang</option>
+                        <option value="8">Tebal</option>
+                    </select>
+                    <button onclick="toggleEraser()" id="draw-eraser-btn" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer" title="Penghapus Coretan">🧽 Hapus</button>
+                    <button onclick="undoBookDrawing()" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold cursor-pointer" title="Undo Coretan Terakhir">↩️ Undo</button>
+                    <button onclick="clearBookDrawing()" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold cursor-pointer" title="Bersihkan Semua Coretan">🧹 Bersih</button>
+                </div>
+
+                <!-- Pilih Tema Kertas -->
+                <div class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-lavender-200">
+                    <span>📄 Kertas:</span>
+                    <select id="book-paper-theme" onchange="changeBookPageTheme(this.value)" class="font-bold text-slate-700 bg-transparent focus:outline-none cursor-pointer">
+                        <option value="paper-plain">Polos</option>
+                        <option value="paper-lined">Garis-Garis</option>
+                        <option value="paper-grid">Grid / Kotak</option>
+                        <option value="paper-pastel">Tema Cerah Pastel</option>
+                        <option value="paper-starry">Langit Bintang</option>
+                        <option value="paper-vintage">Kertas Vintage</option>
+                    </select>
+                </div>
+
+                <!-- Stiker Bawaan & Upload Stiker dari File -->
+                <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-lavender-200">
+                    <button onclick="toggleStickerPicker()" class="px-2 py-1 rounded-lg bg-lemon-100 hover:bg-lemon-200 text-amber-900 font-bold cursor-pointer">✨ Stiker</button>
+                    <label class="px-2 py-1 rounded-lg bg-mint-100 hover:bg-mint-200 text-mint-800 font-bold cursor-pointer" title="Upload gambar dari file menjadi stiker tanpa kotak latar">
+                        + Stiker File
+                        <input type="file" accept="image/*" onchange="uploadCustomStickerFile(event)" class="hidden">
+                    </label>
+                </div>
+
+                <!-- Voice Note (VN) Recorder -->
+                <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-lavender-200">
+                    <button onclick="toggleVoiceRecording()" id="vn-record-btn" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold cursor-pointer">
+                        🎙️ Rekam VN
+                    </button>
+                    <span id="vn-timer" class="font-mono font-bold text-rose-600 hidden">00:00</span>
+                </div>
+            </div>
+
+            <!-- Popover Pilihan Stiker Emoji / Bawaan -->
+            <div id="sticker-picker-bar" class="hidden px-4 py-2 bg-lemon-50 border-b border-lemon-200 flex items-center gap-2 overflow-x-auto">
+                <span class="text-xs font-bold text-amber-800 shrink-0">Klik stiker untuk tempel:</span>
+                <div id="preset-stickers-list" class="flex items-center gap-1.5"></div>
+            </div>
+
+            <!-- Area Utama Halaman Buku (Bisa Membalik Halaman) -->
+            <div class="flex-1 overflow-y-auto p-3 sm:p-5 bg-slate-200/60 flex flex-col items-center justify-center">
+                <div id="book-page-surface" class="relative w-full max-w-3xl min-h-[430px] sm:min-h-[480px] rounded-2xl shadow-xl border border-slate-300/80 overflow-hidden transition-all paper-lined">
+                    <!-- Efek Lipatan Tengah Buku Dekoratif -->
+                    <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/10 to-transparent pointer-events-none z-20"></div>
+
+                    <!-- Lapisan 1: Ketikan Teks Bebas -->
+                    <textarea id="book-page-textarea" oninput="saveBookPageText(this.value)" placeholder="Tulis ceritamu, kutipan favorit, atau review adegan seru di halaman ini..." class="relative z-10 w-full h-[430px] sm:h-[480px] p-6 sm:p-8 bg-transparent resize-none focus:outline-none text-base sm:text-lg leading-[32px] font-medium placeholder:opacity-50"></textarea>
+
+                    <!-- Lapisan 2: Kanvas Gambar / Coretan Tangan -->
+                    <canvas id="book-draw-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+
+                    <!-- Lapisan 3: Wadah Stiker Mengambang (Bisa Digeser, Diubah Ukuran, & Dihapus) -->
+                    <div id="book-stickers-layer" class="absolute inset-0 z-30 pointer-events-none overflow-hidden"></div>
+
+                    <!-- Lapisan 4: Widget Pemutar Voice Note (Jika Halaman Punya VN) -->
+                    <div id="book-vn-player-bar" class="hidden absolute bottom-3 left-4 right-4 z-40 bg-white/95 backdrop-blur-md border border-lavender-200 rounded-2xl px-4 py-2.5 shadow-lg flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-lg">🎧</span>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">Voice Note Halaman Ini</p>
+                                <p id="book-vn-duration-label" class="text-[11px] text-slate-500">Durasi: 00:00</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <audio id="book-vn-audio" controls class="h-8 max-w-[180px] sm:max-w-[240px]"></audio>
+                            <button onclick="deleteCurrentPageVN()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer" title="Hapus Voice Note">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Navigasi Halaman Buku (Balik Halaman & Mini-Thumbnail) -->
+            <div class="px-4 py-3 bg-white border-t border-lavender-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="flipBookPage(-1)" id="book-prev-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-xs cursor-pointer">
+                        ◀ Sebelumnya
+                    </button>
+                    <span id="book-page-indicator" class="text-xs font-bold text-slate-600 px-2">Halaman 1 / 1</span>
+                    <button onclick="flipBookPage(1)" id="book-next-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-xs cursor-pointer">
+                        Berikutnya ▶
+                    </button>
+                </div>
+
+                <!-- Mini-Thumbnail / Lompat Halaman -->
+                <div id="book-page-thumbnails" class="flex items-center gap-1.5 overflow-x-auto max-w-[220px] sm:max-w-md py-0.5">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="addBookPage()" class="px-3.5 py-2 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white font-bold text-xs cursor-pointer">
+                        + Halaman Baru
+                    </button>
+                    <button onclick="deleteCurrentBookPage()" id="book-del-page-btn" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs cursor-pointer">
+                        Hapus Hal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TOAST NOTIFIKASI RINGAN (PENGGANTI ALERT)                          -->
+    <!-- ================================================================== -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ================================================================== -->
+    <!-- JAVASCRIPT LOGIKA APLIKASI LENGKAP                                 -->
+    <!-- ================================================================== -->
+    <script>
+        // ==================== KONSTANTA & DATA AWAL (SAMPLE) ====================
+        const STORAGE_KEY = 'dramalog_app_data_v1';
+
+        const EMOJI_FEELINGS = [
+            { emoji: '😍', label: 'Baper Parah' },
+            { emoji: '😭', label: 'Terharu / Nangis' },
+            { emoji: '😂', label: 'Ngakak Terus' },
+            { emoji: '🥰', label: 'Hangat & Puas' },
+            { emoji: '🤯', label: 'Plot Twist!' },
+            { emoji: '😱', label: 'Tegang / Seru' },
+            { emoji: '😡', label: 'Kesal / Emosi' },
+            { emoji: '😴', label: 'Santai / Pelan' }
+        ];
+
+        const PRESET_STICKERS = ['🍿', '💖', '⭐', '😭', '😍', '🎬', '🌸', '✨', '🔥', '👑', '💌', '🧸', '🦋', '🍓', '🎟️', '💯'];
+
+        function createSvgPosterDataUrl(title, bg1, bg2, emoji) {
+            const safeTitle = (title || 'Drama').replace(/[<>&'"]/g, '').slice(0, 22);
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${bg1}"/>
+                        <stop offset="100%" stop-color="${bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="300" height="300" rx="24" fill="url(#g)"/>
+                <text x="150" y="135" font-size="76" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+                <text x="150" y="225" font-family="sans-serif" font-weight="bold" font-size="20" fill="#ffffff" text-anchor="middle">${safeTitle}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function createActorAvatarSvg(name, bg) {
+            const initials = (name || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+                <rect width="150" height="150" rx="75" fill="${bg}"/>
+                <text x="75" y="82" font-family="sans-serif" font-weight="bold" font-size="48" fill="#ffffff" text-anchor="middle">${initials}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_STATE = {
+            currentPage: 1,
+            dramaFilterStatus: 'Semua',
+            statsScope: 'watched',
+            spinMode: 'keep',
+            spinSound: true,
+            dramas: [
+                {
+                    id: 'd-1',
+                    title: 'Lovely Runner',
+                    origin: 'K-Drama',
+                    genres: ['Romance', 'Fantasy', 'Comedy'],
+                    status: 'Sudah Selesai',
+                    poster: createSvgPosterDataUrl('Lovely Runner', '#FF8A65', '#F43F5E', '☂️'),
+                    startDate: '2026-10-02',
+                    endDate: '2026-10-18',
+                    durationHours: 16,
+                    durationMinutes: 40,
+                    rating: 9.5,
+                    feeling: '😍',
+                    cast: [
+                        { name: 'Byeon Woo Seok', photo: createActorAvatarSvg('Byeon Woo Seok', '#FB7185') },
+                        { name: 'Kim Hye Yoon', photo: createActorAvatarSvg('Kim Hye Yoon', '#F59E0B') }
+                    ],
+                    synopsis: 'Im Sol kembali ke masa lalu untuk menyelamatkan idola favoritnya, Ryu Sun Jae. Ternyata Sun Jae sudah menyukai Im Sol lebih dulu sejak SMA. Plot twist-nya bikin baper parah!',
+                    updatedAt: Date.now() - 100000
+                },
+                {
+                    id: 'd-2',
+                    title: 'Hidden Love',
+                    origin: 'C-Drama',
+                    genres: ['Romance', 'Slice of Life'],
+                    status: 'Sudah Selesai',
+                    poster: createSvgPosterDataUrl('Hidden Love', '#14B8A6', '#10B981', '🍰'),
+                    startDate: '2026-11-01',
+                    endDate: '2026-11-20',
+                    durationHours: 18,
+                    durationMinutes: 45,
+                    rating: 9.2,
+                    feeling: '🥰',
+                    cast: [
+                        { name: 'Zhao Lusi', photo: createActorAvatarSvg('Zhao Lusi', '#14B8A6') },
+                        { name: 'Chen Zheyuan', photo: createActorAvatarSvg('Chen Zheyuan', '#0EA5E9') }
+                    ],
+                    synopsis: 'Sang Zhi diam-diam menyukai teman kakaknya, Duan Jiaxu, sejak sekolah hingga akhirnya bertemu kembali saat kuliah. Ceritanya hangat, manis, dan menenangkan.',
+                    updatedAt: Date.now() - 50000
+                },
+                {
+                    id: 'd-3',
+                    title: 'Queen of Tears',
+                    origin: 'K-Drama',
+                    genres: ['Romance', 'Melodrama', 'Family'],
+                    status: 'Sedang Ditonton',
+                    poster: createSvgPosterDataUrl('Queen of Tears', '#8B5CF6', '#EC4899', '👑'),
+                    startDate: '2026-12-10',
+                    endDate: '',
+                    durationHours: 12,
+                    durationMinutes: 15,
+                    rating: 8.8,
+                    feeling: '😭',
+                    cast: [
+                        { name: 'Kim Soo Hyun', photo: createActorAvatarSvg('Kim Soo Hyun', '#6366F1') },
+                        { name: 'Kim Ji Won', photo: createActorAvatarSvg('Kim Ji Won', '#EC4899') }
+                    ],
+                    synopsis: 'Kisah pasangan suami istri konglomerat yang menghadapi krisis rumah tangga di tahun ketiga pernikahan, lalu perlahan menemukan kembali alasan mereka saling mencintai.',
+                    updatedAt: Date.now()
+                }
+            ],
+            spinItems: [
+                { id: 'sp-1', title: 'Alchemy of Souls', note: 'Fantasi & aksi seru, rekomendasi teman' },
+                { id: 'sp-2', title: 'Twenty-Five Twenty-One', note: 'Nostalgia masa muda & anggar' },
+                { id: 'sp-3', title: 'When I Fly Towards You', note: 'C-Drama sekolah yang ringan & manis' },
+                { id: 'sp-4', title: 'First Love (Hatsukoi)', note: 'J-Drama sinematografi estetik' }
+            ],
+            notes: [
+                {
+                    id: 'note-1',
+                    title: 'Jurnal Lovely Runner ☂️',
+                    cover: createSvgPosterDataUrl('Lovely Runner', '#FF8A65', '#FBBF24', '☂️'),
+                    pages: [
+                        {
+                            id: 'pg-1',
+                            theme: 'paper-lined',
+                            text: 'Adegan payung kuning di jembatan adalah momen paling ikonik! Lagu Sudden Shower langsung terngiang-ngiang setiap selesai nonton satu episode.\n\nKutipan favorit: "Hiduplah hari ini, karena cuacanya sangat cerah."',
+                            drawing: '',
+                            stickers: [
+                                { id: 'st-1', type: 'emoji', content: '☂️', x: 78, y: 18, scale: 1.4 },
+                                { id: 'st-2', type: 'emoji', content: '💖', x: 84, y: 65, scale: 1.2 }
+                            ],
+                            vnData: '',
+                            vnDuration: ''
+                        }
+                    ]
+                },
+                {
+                    id: 'note-2',
+                    title: '',
+                    cover: '',
+                    pages: [
+                        {
+                            id: 'pg-2',
+                            theme: 'paper-pastel',
+                            text: '',
+                            drawing: '',
+                            stickers: [],
+                            vnData: '',
+                            vnDuration: ''
+                        }
+                    ]
+                }
+            ]
+        };
+
+        let appState = loadAppState();
+        let activeDetailDramaId = null;
+        let currentSpinAngle = 0;
+        let isSpinning = false;
+        let lastSpinWinner = null;
+
+        // Variabel State Buku Catatan (Halaman 4)
+        let activeBookId = null;
+        let activeBookPageIndex = 0;
+        let currentBookTool = 'text';
+        let isErasing = false;
+        let isDrawingCanvas = false;
+        let drawHistory = [];
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecordingVN = false;
+        let vnTimerInterval = null;
+        let vnSeconds = 0;
+
+        // ==================== PENYIMPANAN OTOMATIS (LOCALSTORAGE) ====================
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const parsed = JSON.parse(raw);
+                return {
+                    ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+                    ...parsed
+                };
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveAppState(customLabel = 'Tersimpan otomatis') {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                const indicator = document.getElementById('save-text');
+                if (indicator) {
+                    indicator.textContent = customLabel;
+                    setTimeout(() => {
+                        indicator.textContent = 'Tersimpan otomatis';
+                    }, 1800);
+                }
+            } catch (e) {
+                showToast('⚠️ Penyimpanan penuh! Coba hapus file/VN besar atau Export Backup.', 'error');
+            }
+        }
+
+        // ==================== UTILITAS UMUM & KOMPRESI GAMBAR ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-rose-600 text-white'
+                : 'bg-slate-800 text-white border border-slate-700';
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold transition-all transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function compressImageFile(file, maxSize = 480, quality = 0.78, preserveTransparency = false) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxSize || h > maxSize) {
+                            if (w > h) {
+                                h = Math.round((h * maxSize) / w);
+                                w = maxSize;
+                            } else {
+                                w = Math.round((w * maxSize) / h);
+                                h = maxSize;
+                            }
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const mime = preserveTransparency ? 'image/png' : 'image/jpeg';
+                        resolve(canvas.toDataURL(mime, quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function openGoogleImageSearch(query) {
+            const q = encodeURIComponent((query || 'drama poster').trim());
+            window.open(`https://www.google.com/search?tbm=isch&q=${q}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function searchGoogleForInput(inputId, suffix = '') {
+            const val = document.getElementById(inputId)?.value || '';
+            openGoogleImageSearch(`${val} ${suffix}`);
+        }
+
+        function renderStarsFromTen(ratingVal) {
+            const num = parseFloat(ratingVal);
+            if (isNaN(num) || num <= 0) return '<span class="text-xs text-slate-400">Belum dinilai</span>';
+            const outOfFive = Math.min(5, Math.max(0, num / 2));
+            const fullStars = Math.floor(outOfFive);
+            const hasHalf = (outOfFive - fullStars) >= 0.4;
+            let starsHtml = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) {
+                    starsHtml += '<span class="text-amber-400">★</span>';
+                } else if (i === fullStars && hasHalf) {
+                    starsHtml += '<span class="text-amber-300">★</span>';
+                } else {
+                    starsHtml += '<span class="text-slate-200">★</span>';
+                }
+            }
+            return `<span class="inline-flex items-center gap-1 text-sm">${starsHtml} <span class="font-bold text-slate-700 text-xs ml-0.5">${num.toFixed(1)}/10</span></span>`;
+        }
+
+        // ==================== NAVIGASI 5 HALAMAN ====================
+        function navigateTo(pageNum, optionalStatusFilter = null) {
+            appState.currentPage = pageNum;
+            if (optionalStatusFilter) {
+                appState.dramaFilterStatus = optionalStatusFilter;
+            }
+            saveAppState();
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`page-${pageNum}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update gaya tombol navigasi desktop & mobile
+            for (let i = 1; i <= 5; i++) {
+                const deskBtn = document.getElementById(`nav-desk-${i}`);
+                const mobBtn = document.getElementById(`nav-mob-${i}`);
+                if (i === pageNum) {
+                    deskBtn?.classList.add('bg-peach-500', 'text-white', 'shadow-xs');
+                    deskBtn?.classList.remove('text-slate-600', 'hover:bg-white');
+                    mobBtn?.classList.add('bg-peach-100', 'text-peach-600');
+                    mobBtn?.classList.remove('text-slate-500');
+                } else {
+                    deskBtn?.classList.remove('bg-peach-500', 'text-white', 'shadow-xs');
+                    deskBtn?.classList.add('text-slate-600', 'hover:bg-white');
+                    mobBtn?.classList.remove('bg-peach-100', 'text-peach-600');
+                    mobBtn?.classList.add('text-slate-500');
+                }
+            }
+
+            // Render konten halaman aktif
+            if (pageNum === 1) renderHomePage();
+            if (pageNum === 2) { populateGenreFilterOptions(); renderDramaList(); }
+            if (pageNum === 3) { renderSpinItemsList(); drawSpinWheel(); updateSpinModeUI(); }
+            if (pageNum === 4) renderNotesGrid();
+            if (pageNum === 5) renderStatsPage();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== HALAMAN 1: BERANDA ====================
+        function renderHomePage() {
+            const total = appState.dramas.length;
+            const watching = appState.dramas.filter(d => d.status === 'Sedang Ditonton').length;
+            const completed = appState.dramas.filter(d => d.status === 'Sudah Selesai').length;
+            const plan = appState.dramas.filter(d => d.status === 'Belum Ditonton').length;
+
+            document.getElementById('home-stat-total').textContent = total;
+            document.getElementById('home-stat-watching').textContent = watching;
+            document.getElementById('home-stat-completed').textContent = completed;
+            document.getElementById('home-stat-plan').textContent = plan;
+
+            const recentContainer = document.getElementById('home-recent-dramas');
+            const recentDramas = [...appState.dramas]
+                .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+                .slice(0, 3);
+
+            if (recentDramas.length === 0) {
+                recentContainer.innerHTML = `
+                    <div class="col-span-full bg-white p-8 rounded-3xl border border-dashed border-peach-200 text-center space-y-2">
+                        <p class="text-2xl">🍿</p>
+                        <p class="font-display font-bold text-slate-700">Belum ada drama tercatat</p>
+                        <p class="text-xs text-slate-500">Klik "+ Catat Drama Baru" untuk memulai jurnal tontonanmu.</p>
+                    </div>`;
+                return;
+            }
+
+            recentContainer.innerHTML = recentDramas.map(d => `
+                <div onclick="openDetailDramaModal('${d.id}')" class="group cursor-pointer bg-white hover:bg-peach-50/40 p-4 rounded-3xl border border-peach-100 hover:border-peach-300 shadow-xs transition-all flex items-center gap-4">
+                    <img src="${d.poster || createSvgPosterDataUrl(d.title, '#FF8A65', '#FBBF24', '🎬')}" alt="${d.title}" class="w-20 h-20 rounded-2xl object-cover shrink-0 border border-peach-100">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-peach-100 text-peach-700">${d.origin || 'Drama'}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-mint-100 text-mint-700">${d.status}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-slate-800 truncate group-hover:text-peach-600">${d.title}</h3>
+                        <p class="text-xs text-slate-500 truncate mt-0.5">${(d.genres || []).join(', ') || 'Tanpa genre'}</p>
+                        <div class="mt-1.5">${renderStarsFromTen(d.rating)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== HALAMAN 2: DAFTAR DRAMA ====================
+        function setDramaStatusFilter(status) {
+            appState.dramaFilterStatus = status;
+            saveAppState();
+            renderDramaList();
+        }
+
+        function populateGenreFilterOptions() {
+            const select = document.getElementById('drama-genre-filter');
+            const currentVal = select.value;
+            const genreSet = new Set();
+            appState.dramas.forEach(d => {
+                (d.genres || []).forEach(g => {
+                    const clean = g.trim();
+                    if (clean) genreSet.add(clean);
+                });
+            });
+
+            select.innerHTML = '<option value="Semua">🏷️ Semua Genre</option>';
+            Array.from(genreSet).sort().forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g;
+                opt.textContent = g;
+                select.appendChild(opt);
+            });
+            if (Array.from(genreSet).includes(currentVal)) select.value = currentVal;
+        }
+
+        function renderDramaList() {
+            // Update tab counts & active styling
+            const statuses = ['Semua', 'Sedang Ditonton', 'Sudah Selesai', 'Belum Ditonton'];
+            statuses.forEach(st => {
+                const countEl = document.getElementById(`count-${st}`);
+                if (countEl) {
+                    countEl.textContent = st === 'Semua'
+                        ? appState.dramas.length
+                        : appState.dramas.filter(d => d.status === st).length;
+                }
+                const tabBtn = document.getElementById(`tab-status-${st}`);
+                if (tabBtn) {
+                    if (appState.dramaFilterStatus === st) {
+                        tabBtn.classList.add('bg-peach-500', 'text-white', 'shadow-xs');
+                        tabBtn.classList.remove('bg-warm', 'text-slate-600', 'hover:bg-peach-50');
+                    } else {
+                        tabBtn.classList.remove('bg-peach-500', 'text-white', 'shadow-xs');
+                        tabBtn.classList.add('bg-warm', 'text-slate-600', 'hover:bg-peach-50');
+                    }
+                }
+            });
+
+            const query = (document.getElementById('drama-search-input')?.value || '').toLowerCase().trim();
+            const originFilter = document.getElementById('drama-origin-filter')?.value || 'Semua';
+            const genreFilter = document.getElementById('drama-genre-filter')?.value || 'Semua';
+            const sortBy = document.getElementById('drama-sort-select')?.value || 'newest';
+
+            let filtered = appState.dramas.filter(d => {
+                if (appState.dramaFilterStatus !== 'Semua' && d.status !== appState.dramaFilterStatus) return false;
+                if (originFilter !== 'Semua' && d.origin !== originFilter) return false;
+                if (genreFilter !== 'Semua' && !(d.genres || []).some(g => g.toLowerCase() === genreFilter.toLowerCase())) return false;
+                if (query && !d.title.toLowerCase().includes(query)) return false;
+                return true;
+            });
+
+            if (sortBy === 'rating') {
+                filtered.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+            } else if (sortBy === 'az') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            } else {
+                filtered.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            }
+
+            const container = document.getElementById('drama-list-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-3xl border-2 border-dashed border-peach-200 text-center space-y-3">
+                        <div class="text-4xl">🔍</div>
+                        <h3 class="font-display font-bold text-lg text-slate-700">Tidak ada drama yang cocok</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Coba ubah filter pencarian atau klik "+ Tambah Drama Baru".</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(d => {
+                const statusColors = {
+                    'Sedang Ditonton': 'bg-amber-100 text-amber-800 border-amber-200',
+                    'Sudah Selesai': 'bg-mint-100 text-mint-700 border-mint-200',
+                    'Belum Ditonton': 'bg-lavender-100 text-lavender-700 border-lavender-200'
+                };
+                const badgeClass = statusColors[d.status] || 'bg-slate-100 text-slate-700';
+
+                return `
+                <div onclick="openDetailDramaModal('${d.id}')" class="group cursor-pointer bg-white hover:bg-peach-50/30 rounded-3xl border-2 border-peach-100 hover:border-peach-300 p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex items-stretch gap-4 sm:gap-5">
+                    <!-- KIRI: Poster Persegi (Square) + Tombol Cepat Ubah Poster -->
+                    <div class="relative w-28 h-28 sm:w-36 sm:h-36 aspect-square rounded-2xl overflow-hidden bg-warm border border-peach-100 shrink-0 group/poster" onclick="event.stopPropagation()">
+                        <img src="${d.poster || createSvgPosterDataUrl(d.title, '#FF8A65', '#FBBF24', '🎬')}" alt="${d.title}" class="w-full h-full object-cover">
+                        <div class="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/75 via-black/45 to-transparent flex items-center justify-center gap-1 opacity-100 sm:opacity-0 sm:group-hover/poster:opacity-100 transition-opacity">
+                            <label class="px-2 py-1 rounded-lg bg-white/95 hover:bg-white text-slate-800 text-[10px] font-bold cursor-pointer shadow-xs" title="Upload poster dari file">
+                                📁 File
+                                <input type="file" accept="image/*" onchange="quickUpdateDramaPosterFile('${d.id}', event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="openGoogleImageSearch('${d.title.replace(/'/g, "\\'")} poster')" class="px-2 py-1 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-[10px] font-bold cursor-pointer shadow-xs" title="Cari poster di Google">
+                                🔍 Google
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KANAN: Judul, Asal Drama (Editable), Genre (Editable), Status (Editable) -->
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                            <!-- Baris Atas: Asal Drama & Status Cepat Ubah -->
+                            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2" onclick="event.stopPropagation()">
+                                <select onchange="quickUpdateDramaField('${d.id}', 'origin', this.value)" class="px-2.5 py-1 rounded-xl bg-peach-100/80 hover:bg-peach-200/80 text-peach-800 text-xs font-bold focus:outline-none cursor-pointer">
+                                    ${['K-Drama', 'C-Drama', 'J-Drama', 'Thai-Drama', 'Barat', 'Indonesia', 'Lainnya'].map(o =>
+                                        `<option value="${o}" ${d.origin === o ? 'selected' : ''}>${o}</option>`
+                                    ).join('')}
+                                </select>
+
+                                <select onchange="quickUpdateDramaField('${d.id}', 'status', this.value)" class="px-2.5 py-1 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer ${badgeClass}">
+                                    ${['Sedang Ditonton', 'Sudah Selesai', 'Belum Ditonton'].map(st =>
+                                        `<option value="${st}" ${d.status === st ? 'selected' : ''}>${st}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+
+                            <!-- Judul Drama -->
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800 group-hover:text-peach-600 transition-colors line-clamp-1">
+                                ${d.title} ${d.feeling ? `<span class="ml-1">${d.feeling}</span>` : ''}
+                            </h3>
+
+                            <!-- Tag Genre + Tombol Edit Cepat Genre -->
+                            <div class="flex flex-wrap items-center gap-1.5 mt-2" onclick="event.stopPropagation()">
+                                ${(d.genres || []).map(g => `
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-warm border border-slate-200 text-slate-600 text-xs font-semibold">${g}</span>
+                                `).join('')}
+                                <button type="button" onclick="promptQuickEditGenre('${d.id}')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-peach-100 text-slate-500 hover:text-peach-700 text-[11px] font-bold cursor-pointer" title="Ubah Genre">
+                                    ✏️ Genre
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bawah: Rating & Petunjuk Klik Detail -->
+                        <div class="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>${renderStarsFromTen(d.rating)}</div>
+                            <span class="text-xs font-bold text-peach-500 group-hover:translate-x-0.5 transition-transform">Detail &amp; Pemain →</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function quickUpdateDramaField(id, field, value) {
+            const drama = appState.dramas.find(d => d.id === id);
+            if (!drama) return;
+            drama[field] = value;
+            drama.updatedAt = Date.now();
+            saveAppState();
+            renderDramaList();
+        }
+
+        async function quickUpdateDramaPosterFile(id, event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file, 450, 0.8);
+                quickUpdateDramaField(id, 'poster', compressed);
+                showToast('🖼️ Poster drama berhasil diperbarui!');
+            } catch (e) {
+                showToast('Gagal memproses gambar poster.', 'error');
+            }
+        }
+
+        function promptQuickEditGenre(id) {
+            const drama = appState.dramas.find(d => d.id === id);
+            if (!drama) return;
+            // Buka modal detail langsung fokus ke input genre agar tanpa window.prompt()
+            openDetailDramaModal(id);
+            setTimeout(() => {
+                const genreInput = document.getElementById('detail-genre-input');
+                if (genreInput) {
+                    genreInput.focus();
+                    genreInput.select();
+                }
+            }, 100);
+        }
+
+        // Modal Tambah Drama Baru
+        function openAddDramaModal() {
+            document.getElementById('new-drama-title').value = '';
+            document.getElementById('new-drama-genre').value = '';
+            document.getElementById('new-drama-poster-url').value = '';
+            document.getElementById('new-drama-poster-base64').value = '';
+            const modal = document.getElementById('add-drama-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddDramaModal() {
+            const modal = document.getElementById('add-drama-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleNewDramaPosterFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const compressed = await compressImageFile(file, 450, 0.8);
+            document.getElementById('new-drama-poster-base64').value = compressed;
+            showToast('📁 File poster siap disimpan!');
+        }
+
+        function submitNewDrama(event) {
+            event.preventDefault();
+            const title = document.getElementById('new-drama-title').value.trim();
+            if (!title) return;
+
+            const origin = document.getElementById('new-drama-origin').value;
+            const status = document.getElementById('new-drama-status').value;
+            const genreRaw = document.getElementById('new-drama-genre').value;
+            const genres = genreRaw.split(',').map(g => g.trim()).filter(Boolean);
+            const posterBase64 = document.getElementById('new-drama-poster-base64').value;
+            const posterUrl = document.getElementById('new-drama-poster-url').value.trim();
+
+            const newDrama = {
+                id: 'd-' + Date.now(),
+                title,
+                origin,
+                genres,
+                status,
+                poster: posterBase64 || posterUrl || createSvgPosterDataUrl(title, '#FF8A65', '#FBBF24', '🎬'),
+                startDate: '',
+                endDate: '',
+                durationHours: 0,
+                durationMinutes: 0,
+                rating: 0,
+                feeling: '😍',
+                cast: [],
+                synopsis: '',
+                updatedAt: Date.now()
+            };
+
+            appState.dramas.unshift(newDrama);
+            saveAppState();
+            closeAddDramaModal();
+            populateGenreFilterOptions();
+            renderDramaList();
+            showToast(`✨ "${title}" ditambahkan ke daftar!`);
+        }
+
+        // ==================== MODAL DETAIL DRAMA (HALAMAN 2) ====================
+        function getAllKnownActorNames() {
+            const map = new Map();
+            appState.dramas.forEach(d => {
+                (d.cast || []).forEach(c => {
+                    const clean = (c.name || '').trim();
+                    if (clean) {
+                        const key = clean.toLowerCase();
+                        if (!map.has(key)) map.set(key, clean);
+                    }
+                });
+            });
+            return Array.from(map.values()).sort();
+        }
+
+        function openDetailDramaModal(id) {
+            const drama = appState.dramas.find(d => d.id === id);
+            if (!drama) return;
+            activeDetailDramaId = id;
+
+            const knownActors = getAllKnownActorNames();
+            const body = document.getElementById('detail-drama-body');
+
+            body.innerHTML = `
+                <!-- Bagian Atas: Poster Persegi + Info Utama -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                    <!-- Poster Persegi & Kontrol Ubah Poster -->
+                    <div class="md:col-span-4 space-y-2.5">
+                        <div class="w-full aspect-square rounded-3xl overflow-hidden bg-warm border-2 border-peach-100 shadow-sm">
+                            <img id="detail-poster-img" src="${drama.poster || createSvgPosterDataUrl(drama.title, '#FF8A65', '#FBBF24', '🎬')}" alt="${drama.title}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="px-3 py-2 rounded-xl bg-peach-100 hover:bg-peach-200 text-peach-800 text-xs font-bold text-center cursor-pointer">
+                                📁 Upload File
+                                <input type="file" accept="image/*" onchange="updateDetailPosterFile(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="openGoogleImageSearch('${drama.title.replace(/'/g, "\\'")} drama poster')" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer">
+                                🔍 Cari Google
+                            </button>
+                        </div>
+                        <input type="text" placeholder="Tempel URL gambar poster & tekan Enter..." onchange="updateDetailField('poster', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs">
+                    </div>
+
+                    <!-- Form Info Drama Lengkap -->
+                    <div class="md:col-span-8 space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Judul Drama</label>
+                            <input type="text" value="${drama.title.replace(/"/g, '&quot;')}" oninput="updateDetailField('title', this.value)" class="w-full font-display font-bold text-2xl text-slate-800 bg-white px-4 py-2.5 rounded-2xl border border-peach-200 focus:border-peach-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Status</label>
+                                <select onchange="updateDetailField('status', this.value)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-peach-200 text-sm font-bold">
+                                    ${['Sedang Ditonton', 'Sudah Selesai', 'Belum Ditonton'].map(st =>
+                                        `<option value="${st}" ${drama.status === st ? 'selected' : ''}>${st}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Asal Drama</label>
+                                <select onchange="updateDetailField('origin', this.value)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-peach-200 text-sm font-bold">
+                                    ${['K-Drama', 'C-Drama', 'J-Drama', 'Thai-Drama', 'Barat', 'Indonesia', 'Lainnya'].map(o =>
+                                        `<option value="${o}" ${drama.origin === o ? 'selected' : ''}>${o}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Genre (pisah koma)</label>
+                                <input id="detail-genre-input" type="text" value="${(drama.genres || []).join(', ')}" oninput="updateDetailGenres(this.value)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-peach-200 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Tanggal Mulai & Selesai + Durasi Total -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 rounded-2xl border border-peach-100">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Mulai Nonton</label>
+                                <input type="date" value="${drama.startDate || ''}" onchange="updateDetailField('startDate', this.value)" class="w-full px-3 py-2 rounded-xl bg-warm border border-slate-200 text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Selesai Nonton</label>
+                                <input type="date" value="${drama.endDate || ''}" onchange="updateDetailField('endDate', this.value)" class="w-full px-3 py-2 rounded-xl bg-warm border border-slate-200 text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Durasi Total</label>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" min="0" value="${drama.durationHours || 0}" oninput="updateDetailField('durationHours', parseInt(this.value) || 0)" class="w-16 px-2.5 py-2 rounded-xl bg-warm border border-slate-200 text-xs font-bold text-center">
+                                    <span class="text-xs font-bold text-slate-500">Jam</span>
+                                    <input type="number" min="0" max="59" value="${drama.durationMinutes || 0}" oninput="updateDetailField('durationMinutes', parseInt(this.value) || 0)" class="w-16 px-2.5 py-2 rounded-xl bg-warm border border-slate-200 text-xs font-bold text-center">
+                                    <span class="text-xs font-bold text-slate-500">Mnt</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rating Desimal 1-10 -> Bintang & Emoji Perasaan -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white p-4 rounded-2xl border border-peach-100">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Rating Pribadi (1 – 10, bisa desimal)</label>
+                                <div class="flex items-center gap-3">
+                                    <input type="number" step="0.1" min="0" max="10" value="${drama.rating || ''}" placeholder="8.5" oninput="updateDetailRating(this.value)" class="w-24 px-3 py-2 rounded-xl bg-warm border border-amber-300 text-sm font-bold text-center">
+                                    <div id="detail-rating-stars">${renderStarsFromTen(drama.rating)}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Emotikon Perasaan</label>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${EMOJI_FEELINGS.map(item => `
+                                        <button type="button" onclick="selectDetailFeeling('${item.emoji}')" title="${item.label}" class="detail-feeling-btn w-9 h-9 rounded-xl text-lg flex items-center justify-center border transition-all cursor-pointer ${drama.feeling === item.emoji ? 'bg-peach-100 border-peach-400 scale-110 shadow-xs' : 'bg-warm border-slate-200 hover:bg-peach-50'}">
+                                            ${item.emoji}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Daftar Pemain Utama (Bisa Tambah Sesuka Hati + Foto File/Google) -->
+                <div class="bg-white p-5 rounded-3xl border border-peach-100 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-800">🎭 Daftar Pemain Utama</h3>
+                            <p class="text-xs text-slate-500">Gunakan penulisan nama yang konsisten agar otomatis terhitung di Top 3 Aktor/Aktris Favorit.</p>
+                        </div>
+                        <button type="button" onclick="addActorToDetailDrama()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-mint-500 hover:bg-mint-600 text-white text-xs font-bold cursor-pointer">
+                            + Tambah Pemain
+                        </button>
+                    </div>
+
+                    <datalist id="known-actors-datalist">
+                        ${knownActors.map(name => `<option value="${name}">`).join('')}
+                    </datalist>
+
+                    <div id="detail-cast-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        ${renderDetailCastCards(drama)}
+                    </div>
+                </div>
+
+                <!-- Bagian Sinopsis / Catatan Cerita -->
+                <div class="bg-white p-5 rounded-3xl border border-peach-100 space-y-2">
+                    <label class="block font-display font-bold text-lg text-slate-800">📝 Sinopsis &amp; Catatan Alur Cerita</label>
+                    <textarea rows="4" oninput="updateDetailField('synopsis', this.value)" placeholder="Tulis ringkasan cerita, adegan favorit, atau catatan biar ingat lagi alurnya..." class="w-full p-4 rounded-2xl bg-warm border border-peach-100 focus:border-peach-400 focus:bg-white focus:outline-none text-sm leading-relaxed">${drama.synopsis || ''}</textarea>
+                </div>
+            `;
+
+            const modal = document.getElementById('detail-drama-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderDetailCastCards(drama) {
+            if (!drama.cast || drama.cast.length === 0) {
+                return `<p class="col-span-full text-xs text-slate-400 italic py-2">Belum ada pemain ditambahkan. Klik "+ Tambah Pemain" di atas.</p>`;
+            }
+            return drama.cast.map((actor, idx) => `
+                <div class="p-3 rounded-2xl bg-warm border border-slate-200 flex items-center gap-3">
+                    <img src="${actor.photo || createActorAvatarSvg(actor.name || 'A', '#8B5CF6')}" alt="${actor.name}" class="w-14 h-14 rounded-2xl object-cover border border-white shadow-xs shrink-0">
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                        <input type="text" list="known-actors-datalist" value="${(actor.name || '').replace(/"/g, '&quot;')}" oninput="updateActorName(${idx}, this.value)" placeholder="Nama Aktor/Aktris" class="w-full px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-peach-400">
+                        <div class="flex flex-wrap items-center gap-1">
+                            <label class="px-2 py-0.5 rounded bg-peach-100 hover:bg-peach-200 text-peach-800 text-[10px] font-bold cursor-pointer">
+                                📁 Foto
+                                <input type="file" accept="image/*" onchange="updateActorPhotoFile(${idx}, event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="openGoogleImageSearch('${(actor.name || 'korean actor').replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-blue-100 hover:bg-blue-200 text-blue-800 text-[10px] font-bold cursor-pointer">
+                                🔍 Google
+                            </button>
+                            <button type="button" onclick="removeActorFromDetail(${idx})" class="ml-auto px-1.5 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold cursor-pointer">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateDetailField(field, value) {
+            const drama = appState.dramas.find(d => d.id === activeDetailDramaId);
+            if (!drama) return;
+            drama[field] = value;
+            drama.updatedAt = Date.now();
+            if (field === 'poster' && value) {
+                const img = document.getElementById('detail-poster-img');
+                if (img) img.src = value;
+            }
+            saveAppState();
+        }
+
+        async function updateDetailPosterFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const compressed = await compressImageFile(file, 450, 0.8);
+            updateDetailField('poster', compressed);
+            showToast('🖼️ Poster berhasil diubah!');
+        }
+
+        function updateDetailGenres(rawValue) {
+            const genres = rawValue.split(',').map(g => g.trim()).filter(Boolean);
+            updateDetailField('genres', genres);
+        }
+
+        function updateDetailRating(val) {
+            const num = Math.min(10, Math.max(0, parseFloat(val) || 0));
+            updateDetailField('rating', num);
+            const starsContainer = document.getElementById('detail-rating-stars');
+            if (starsContainer) starsContainer.innerHTML = renderStarsFromTen(num);
+        }
+
+        function selectDetailFeeling(emoji) {
+            updateDetailField('feeling', emoji);
+            openDetailDramaModal(activeDetailDramaId);
+        }
+
+        function addActorToDetailDrama() {
+            const drama = appState.dramas.find(d => d.id === activeDetailDramaId);
+            if (!drama) return;
+            if (!drama.cast) drama.cast = [];
+            drama.cast.push({ name: '', photo: '' });
+            drama.updatedAt = Date.now();
+            saveAppState();
+            document.getElementById('detail-cast-list').innerHTML = renderDetailCastCards(drama);
+        }
+
+        function updateActorName(idx, name) {
+            const drama = appState.dramas.find(d => d.id === activeDetailDramaId);
+            if (!drama || !drama.cast[idx]) return;
+            drama.cast[idx].name = name;
+            // Jika ada foto pemain dengan nama sama di drama lain, otomatis pakai jika foto masih kosong
+            if (!drama.cast[idx].photo && name.trim().length > 2) {
+                const match = appState.dramas.flatMap(d => d.cast || []).find(c =>
+                    c.photo && (c.name || '').trim().toLowerCase() === name.trim().toLowerCase()
+                );
+                if (match) drama.cast[idx].photo = match.photo;
+            }
+            drama.updatedAt = Date.now();
+            saveAppState();
+        }
+
+        async function updateActorPhotoFile(idx, event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const drama = appState.dramas.find(d => d.id === activeDetailDramaId);
+            if (!drama || !drama.cast[idx]) return;
+            const compressed = await compressImageFile(file, 240, 0.8);
+            drama.cast[idx].photo = compressed;
+            drama.updatedAt = Date.now();
+            saveAppState();
+            document.getElementById('detail-cast-list').innerHTML = renderDetailCastCards(drama);
+            showToast('📸 Foto pemain diperbarui!');
+        }
+
+        function removeActorFromDetail(idx) {
+            const drama = appState.dramas.find(d => d.id === activeDetailDramaId);
+            if (!drama) return;
+            drama.cast.splice(idx, 1);
+            drama.updatedAt = Date.now();
+            saveAppState();
+            document.getElementById('detail-cast-list').innerHTML = renderDetailCastCards(drama);
+        }
+
+        function deleteCurrentDetailDrama() {
+            const idx = appState.dramas.findIndex(d => d.id === activeDetailDramaId);
+            if (idx === -1) return;
+            const title = appState.dramas[idx].title;
+            appState.dramas.splice(idx, 1);
+            saveAppState();
+            closeDetailDramaModal();
+            populateGenreFilterOptions();
+            renderDramaList();
+            renderHomePage();
+            showToast(`🗑️ "${title}" telah dihapus.`);
+        }
+
+        function closeDetailDramaModal() {
+            const modal = document.getElementById('detail-drama-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeDetailDramaId = null;
+            populateGenreFilterOptions();
+            renderDramaList();
+            if (appState.currentPage === 1) renderHomePage();
+            if (appState.currentPage === 5) renderStatsPage();
+        }
+
+        // ==================== CADANGAN DATA (EXPORT / IMPORT JSON) ====================
+        function exportBackupData() {
+            const dataStr = JSON.stringify(appState, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateTag = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `DramaLog_Backup_${dateTag}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('💾 File backup berhasil diunduh!');
+        }
+
+        function importBackupData(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || !Array.isArray(parsed.dramas)) {
+                        showToast('❌ Format file backup tidak valid.', 'error');
+                        return;
+                    }
+                    appState = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+                    saveAppState('Data dipulihkan!');
+                    populateGenreFilterOptions();
+                    renderDramaList();
+                    renderHomePage();
+                    showToast('✅ Data berhasil dipulihkan dari file backup!');
+                } catch (err) {
+                    showToast('❌ Gagal membaca file JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==================== HALAMAN 3: RODA SPIN DRAMA ====================
+        const WHEEL_COLORS = ['#FF8A65', '#4DB6AC', '#FFD54F', '#9575CD', '#F06292', '#4FC3F7', '#AED581', '#FFB74D'];
+
+        function updateSpinModeUI() {
+            const keepLabel = document.getElementById('spin-mode-label-keep');
+            const removeLabel = document.getElementById('spin-mode-label-remove');
+            const radios = document.querySelectorAll('input[name="spinMode"]');
+            radios.forEach(r => { r.checked = (r.value === appState.spinMode); });
+
+            if (appState.spinMode === 'keep') {
+                keepLabel?.classList.add('border-peach-400', 'bg-peach-50/60');
+                keepLabel?.classList.remove('border-slate-200');
+                removeLabel?.classList.remove('border-peach-400', 'bg-peach-50/60');
+                removeLabel?.classList.add('border-slate-200');
+            } else {
+                removeLabel?.classList.add('border-peach-400', 'bg-peach-50/60');
+                removeLabel?.classList.remove('border-slate-200');
+                keepLabel?.classList.remove('border-peach-400', 'bg-peach-50/60');
+                keepLabel?.classList.add('border-slate-200');
+            }
+
+            const soundBtn = document.getElementById('spin-sound-btn');
+            if (soundBtn) {
+                soundBtn.textContent = appState.spinSound ? '🔊 Suara Roda: Aktif' : '🔇 Suara Roda: Mati';
+            }
+        }
+
+        function setSpinMode(mode) {
+            appState.spinMode = mode;
+            saveAppState();
+            updateSpinModeUI();
+        }
+
+        function toggleSpinSound() {
+            appState.spinSound = !appState.spinSound;
+            saveAppState();
+            updateSpinModeUI();
+        }
+
+        function playSpinBeep(freq = 520, duration = 0.05) {
+            if (!appState.spinSound) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function addSpinItem(event) {
+            event.preventDefault();
+            const titleEl = document.getElementById('spin-new-title');
+            const noteEl = document.getElementById('spin-new-note');
+            const title = titleEl.value.trim();
+            if (!title) return;
+
+            appState.spinItems.push({
+                id: 'sp-' + Date.now(),
+                title,
+                note: noteEl.value.trim()
+            });
+            titleEl.value = '';
+            noteEl.value = '';
+            saveAppState();
+            renderSpinItemsList();
+            drawSpinWheel();
+        }
+
+        function removeSpinItem(id) {
+            appState.spinItems = appState.spinItems.filter(item => item.id !== id);
+            saveAppState();
+            renderSpinItemsList();
+            drawSpinWheel();
+        }
+
+        function renderSpinItemsList() {
+            const listEl = document.getElementById('spin-items-list');
+            document.getElementById('spin-item-count').textContent = appState.spinItems.length;
+
+            if (appState.spinItems.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada drama di roda. Tambahkan judul drama di atas!</p>`;
+                return;
+            }
+
+            listEl.innerHTML = appState.spinItems.map((item, idx) => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-warm border border-peach-100">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${WHEEL_COLORS[idx % WHEEL_COLORS.length]}"></span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-slate-800 truncate">${item.title}</p>
+                            ${item.note ? `<p class="text-[11px] text-slate-500 truncate">${item.note}</p>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="removeSpinItem('${item.id}')" class="w-7 h-7 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0 cursor-pointer">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function drawSpinWheel() {
+            const canvas = document.getElementById('spin-wheel-canvas');
+            if (!canvas) return;
+            const size = 420;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const center = size / 2;
+            const radius = center - 8;
+
+            ctx.clearRect(0, 0, size, size);
+
+            const items = appState.spinItems;
+            if (items.length === 0) {
+                ctx.beginPath();
+                ctx.arc(center, center, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFF5F2';
+                ctx.fill();
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Tambahkan drama dulu!', center, center);
+                return;
+            }
+
+            const sliceAngle = (Math.PI * 2) / items.length;
+
+            items.forEach((item, i) => {
+                const start = currentSpinAngle + i * sliceAngle;
+                const end = start + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, start, end);
+                ctx.closePath();
+                ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                // Teks Judul pada Juring Roda
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(start + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+                const label = item.title.length > 18 ? item.title.slice(0, 17) + '…' : item.title;
+                ctx.fillText(label, radius - 22, 5);
+                ctx.restore();
+            });
+        }
+
+        function spinTheWheel() {
+            if (isSpinning) return;
+            if (appState.spinItems.length === 0) {
+                showToast('⚠️ Tambahkan minimal 1 judul drama dulu ke roda!', 'error');
+                return;
+            }
+
+            isSpinning = true;
+            document.getElementById('spin-result-box').classList.add('hidden');
+
+            const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
+            const startAngle = currentSpinAngle;
+            const targetAngle = startAngle + extraSpins;
+            const duration = 3800;
+            const startTime = performance.now();
+            let lastTickSlice = -1;
+
+            function animateWheel(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / duration);
+                // Ease out cubic
+                const ease = 1 - Math.pow(1 - t, 3);
+                currentSpinAngle = startAngle + (targetAngle - startAngle) * ease;
+                drawSpinWheel();
+
+                const sliceAngle = (Math.PI * 2) / appState.spinItems.length;
+                const currentSlice = Math.floor(((currentSpinAngle % (Math.PI * 2)) + Math.PI * 2) / sliceAngle);
+                if (currentSlice !== lastTickSlice) {
+                    lastTickSlice = currentSlice;
+                    playSpinBeep(440 + t * 220, 0.03);
+                }
+
+                if (t < 1) {
+                    requestAnimationFrame(animateWheel);
+                } else {
+                    isSpinning = false;
+                    // Jarum berada di atas (-Math.PI / 2 atau 1.5 * Math.PI)
+                    const pointerAngle = (Math.PI * 1.5);
+                    const normalized = ((pointerAngle - (currentSpinAngle % (Math.PI * 2))) + Math.PI * 4) % (Math.PI * 2);
+                    const winnerIndex = Math.floor(normalized / sliceAngle) % appState.spinItems.length;
+                    const winner = appState.spinItems[winnerIndex];
+                    lastSpinWinner = { ...winner };
+
+                    playSpinBeep(780, 0.25);
+                    showSpinWinner(winner);
+
+                    if (appState.spinMode === 'remove') {
+                        appState.spinItems.splice(winnerIndex, 1);
+                        saveAppState();
+                        renderSpinItemsList();
+                        drawSpinWheel();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateWheel);
+        }
+
+        function showSpinWinner(winner) {
+            const box = document.getElementById('spin-result-box');
+            document.getElementById('spin-winner-title').textContent = winner.title;
+            const noteEl = document.getElementById('spin-winner-note');
+            if (winner.note) {
+                noteEl.textContent = `Catatan: "${winner.note}"`;
+                noteEl.classList.remove('hidden');
+            } else {
+                noteEl.classList.add('hidden');
+            }
+            const addBtn = document.getElementById('spin-add-p2-btn');
+            addBtn.disabled = false;
+            addBtn.textContent = '+ Masukkan ke Daftar Drama (Halaman 2)';
+            box.classList.remove('hidden');
+        }
+
+        function sendSpinWinnerToPage2() {
+            if (!lastSpinWinner) return;
+            const newDrama = {
+                id: 'd-' + Date.now(),
+                title: lastSpinWinner.title,
+                origin: 'K-Drama',
+                genres: [],
+                status: 'Belum Ditonton',
+                poster: createSvgPosterDataUrl(lastSpinWinner.title, '#14B8A6', '#FACC15', '🎯'),
+                startDate: '',
+                endDate: '',
+                durationHours: 0,
+                durationMinutes: 0,
+                rating: 0,
+                feeling: '😍',
+                cast: [],
+                synopsis: lastSpinWinner.note ? `Catatan dari Spin Undian: ${lastSpinWinner.note}` : '',
+                updatedAt: Date.now()
+            };
+
+            appState.dramas.unshift(newDrama);
+            saveAppState();
+            const addBtn = document.getElementById('spin-add-p2-btn');
+            addBtn.disabled = true;
+            addBtn.textContent = '✓ Sudah Masuk ke Halaman 2!';
+            showToast(`🎉 "${lastSpinWinner.title}" masuk ke Daftar Drama (Belum Ditonton)!`);
+        }
+
+        // ==================== HALAMAN 4: BUKU CATATAN DRAMA ====================
+        function renderNotesGrid() {
+            const query = (document.getElementById('notes-search-input')?.value || '').toLowerCase().trim();
+            const filtered = appState.notes.filter(n => {
+                if (!query) return true;
+                return (n.title || 'kotak catatan kosong').toLowerCase().includes(query);
+            });
+
+            const container = document.getElementById('notes-grid-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-3xl border-2 border-dashed border-lavender-200 text-center space-y-2">
+                        <p class="text-3xl">📔</p>
+                        <p class="font-display font-bold text-slate-700">Catatan tidak ditemukan</p>
+                        <p class="text-xs text-slate-500">Klik "+ Tambah Kotak Catatan" untuk membuat jurnal baru.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(note => {
+                const hasCover = Boolean(note.cover);
+                const hasTitle = Boolean(note.title && note.title.trim());
+
+                return `
+                <div onclick="openBookEditor('${note.id}')" class="group cursor-pointer flex flex-col bg-white rounded-3xl border-2 ${hasCover || hasTitle ? 'border-lavender-200' : 'border-dashed border-lavender-300 bg-lavender-50/30'} p-3 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all">
+                    <!-- Kotak Poster Persegi -->
+                    <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-warm border border-lavender-100 flex items-center justify-center">
+                        ${hasCover
+                            ? `<img src="${note.cover}" alt="${note.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">`
+                            : `<div class="text-center p-3 space-y-1">
+                                <span class="text-3xl block">📓</span>
+                                <span class="text-[11px] font-bold text-lavender-500 block">Kotak Kosong</span>
+                                <span class="text-[10px] text-slate-400 block">Klik untuk isi</span>
+                               </div>`
+                        }
+                        <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-bold backdrop-blur-xs">
+                            ${(note.pages || []).length} Hal
+                        </span>
+                    </div>
+                    <!-- Judul di Bawah Poster -->
+                    <div class="pt-3 px-1 text-center">
+                        <h3 class="font-display font-bold text-sm sm:text-base ${hasTitle ? 'text-slate-800' : 'text-slate-400 italic'} truncate">
+                            ${hasTitle ? note.title : 'Tanpa Judul (Klik Isi)'}
+                        </h3>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function addNewEmptyNoteBox() {
+            const newNote = {
+                id: 'note-' + Date.now(),
+                title: '',
+                cover: '',
+                pages: [
+                    {
+                        id: 'pg-' + Date.now(),
+                        theme: 'paper-lined',
+                        text: '',
+                        drawing: '',
+                        stickers: [],
+                        vnData: '',
+                        vnDuration: ''
+                    }
+                ]
+            };
+            appState.notes.unshift(newNote);
+            saveAppState();
+            renderNotesGrid();
+            openBookEditor(newNote.id);
+        }
+
+        function openBookEditor(noteId) {
+            const note = appState.notes.find(n => n.id === noteId);
+            if (!note) return;
+            activeBookId = noteId;
+            activeBookPageIndex = 0;
+
+            document.getElementById('book-title-input').value = note.title || '';
+            updateBookCoverUI(note.cover);
+
+            // Render pilihan stiker bawaan
+            const presetContainer = document.getElementById('preset-stickers-list');
+            presetContainer.innerHTML = PRESET_STICKERS.map(st => `
+                <button type="button" onclick="addEmojiStickerToPage('${st}')" class="w-8 h-8 rounded-lg bg-white hover:bg-amber-100 text-lg flex items-center justify-center shadow-2xs cursor-pointer shrink-0">
+                    ${st}
+                </button>
+            `).join('');
+
+            const modal = document.getElementById('book-editor-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            setBookTool('text');
+            renderActiveBookPage();
+        }
+
+        function closeBookEditor() {
+            if (isRecordingVN) stopVoiceRecording();
+            const modal = document.getElementById('book-editor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeBookId = null;
+            renderNotesGrid();
+        }
+
+        function updateBookCoverUI(coverSrc) {
+            const img = document.getElementById('book-cover-preview');
+            const placeholder = document.getElementById('book-cover-placeholder');
+            if (coverSrc) {
+                img.src = coverSrc;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        async function uploadBookCoverFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            const compressed = await compressImageFile(file, 420, 0.8);
+            note.cover = compressed;
+            saveAppState();
+            updateBookCoverUI(compressed);
+            showToast('🖼️ Poster sampul catatan disimpan!');
+        }
+
+        function updateBookTitle(val) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            note.title = val;
+            saveAppState();
+        }
+
+        function deleteCurrentNoteBook() {
+            const idx = appState.notes.findIndex(n => n.id === activeBookId);
+            if (idx === -1) return;
+            appState.notes.splice(idx, 1);
+            saveAppState();
+            closeBookEditor();
+            showToast('🗑️ Buku catatan dihapus.');
+        }
+
+        // Kontrol Halaman Buku & Animasi Flip
+        function renderActiveBookPage(flipDirection = null) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            if (!note.pages || note.pages.length === 0) {
+                note.pages = [{ id: 'pg-' + Date.now(), theme: 'paper-lined', text: '', drawing: '', stickers: [], vnData: '', vnDuration: '' }];
+            }
+            if (activeBookPageIndex >= note.pages.length) activeBookPageIndex = note.pages.length - 1;
+            if (activeBookPageIndex < 0) activeBookPageIndex = 0;
+
+            const page = note.pages[activeBookPageIndex];
+            const surface = document.getElementById('book-page-surface');
+
+            // Animasi membalik halaman
+            surface.classList.remove('animate-flip-next', 'animate-flip-prev');
+            if (flipDirection === 'next') {
+                void surface.offsetWidth;
+                surface.classList.add('animate-flip-next');
+            } else if (flipDirection === 'prev') {
+                void surface.offsetWidth;
+                surface.classList.add('animate-flip-prev');
+            }
+
+            // Tema kertas
+            surface.classList.remove('paper-plain', 'paper-lined', 'paper-grid', 'paper-pastel', 'paper-starry', 'paper-vintage');
+            surface.classList.add(page.theme || 'paper-lined');
+            document.getElementById('book-paper-theme').value = page.theme || 'paper-lined';
+
+            // Teks
+            const textarea = document.getElementById('book-page-textarea');
+            textarea.value = page.text || '';
+
+            // Kanvas Gambar
+            initBookDrawingCanvas(page.drawing || '');
+
+            // Stiker
+            renderPageStickers(page);
+
+            // Voice Note
+            const vnBar = document.getElementById('book-vn-player-bar');
+            const vnAudio = document.getElementById('book-vn-audio');
+            if (page.vnData) {
+                vnAudio.src = page.vnData;
+                document.getElementById('book-vn-duration-label').textContent = `Durasi: ${page.vnDuration || 'Tersimpan'}`;
+                vnBar.classList.remove('hidden');
+            } else {
+                vnAudio.src = '';
+                vnBar.classList.add('hidden');
+            }
+
+            // Indikator Halaman & Mini-Thumbnail
+            document.getElementById('book-page-indicator').textContent = `Halaman ${activeBookPageIndex + 1} / ${note.pages.length}`;
+            document.getElementById('book-prev-btn').disabled = activeBookPageIndex === 0;
+            document.getElementById('book-next-btn').disabled = activeBookPageIndex === note.pages.length - 1;
+            document.getElementById('book-del-page-btn').disabled = note.pages.length <= 1;
+
+            const thumbContainer = document.getElementById('book-page-thumbnails');
+            thumbContainer.innerHTML = note.pages.map((p, idx) => `
+                <button type="button" onclick="jumpToBookPage(${idx})" class="w-8 h-8 rounded-lg text-xs font-bold border transition-all shrink-0 cursor-pointer ${idx === activeBookPageIndex ? 'bg-lavender-600 text-white border-lavender-600 scale-105' : 'bg-warm text-slate-600 border-slate-200 hover:bg-lavender-50'}" title="Halaman ${idx + 1}">
+                    ${idx + 1}
+                </button>
+            `).join('');
+        }
+
+        function flipBookPage(delta) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            const nextIdx = activeBookPageIndex + delta;
+            if (nextIdx < 0 || nextIdx >= note.pages.length) return;
+            activeBookPageIndex = nextIdx;
+            renderActiveBookPage(delta > 0 ? 'next' : 'prev');
+        }
+
+        function jumpToBookPage(idx) {
+            const dir = idx > activeBookPageIndex ? 'next' : 'prev';
+            activeBookPageIndex = idx;
+            renderActiveBookPage(dir);
+        }
+
+        function addBookPage() {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            const currentTheme = note.pages[activeBookPageIndex]?.theme || 'paper-lined';
+            note.pages.push({
+                id: 'pg-' + Date.now(),
+                theme: currentTheme,
+                text: '',
+                drawing: '',
+                stickers: [],
+                vnData: '',
+                vnDuration: ''
+            });
+            activeBookPageIndex = note.pages.length - 1;
+            saveAppState();
+            renderActiveBookPage('next');
+            showToast('📄 Halaman baru ditambahkan!');
+        }
+
+        function deleteCurrentBookPage() {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note || note.pages.length <= 1) return;
+            note.pages.splice(activeBookPageIndex, 1);
+            if (activeBookPageIndex >= note.pages.length) activeBookPageIndex = note.pages.length - 1;
+            saveAppState();
+            renderActiveBookPage('prev');
+            showToast('Halaman dihapus.');
+        }
+
+        function changeBookPageTheme(themeClass) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            note.pages[activeBookPageIndex].theme = themeClass;
+            saveAppState();
+            renderActiveBookPage();
+        }
+
+        function saveBookPageText(val) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            note.pages[activeBookPageIndex].text = val;
+            saveAppState();
+        }
+
+        // Alat Tulis vs Alat Gambar Kanvas + Undo
+        function setBookTool(tool) {
+            currentBookTool = tool;
+            const textBtn = document.getElementById('book-tool-text');
+            const drawBtn = document.getElementById('book-tool-draw');
+            const drawCanvas = document.getElementById('book-draw-canvas');
+
+            if (tool === 'draw') {
+                drawBtn.classList.add('bg-lavender-600', 'text-white');
+                textBtn.classList.remove('bg-lavender-600', 'text-white');
+                drawCanvas.classList.remove('pointer-events-none');
+                drawCanvas.classList.add('cursor-crosshair');
+            } else {
+                textBtn.classList.add('bg-lavender-600', 'text-white');
+                drawBtn.classList.remove('bg-lavender-600', 'text-white');
+                drawCanvas.classList.add('pointer-events-none');
+                drawCanvas.classList.remove('cursor-crosshair');
+            }
+        }
+
+        function toggleEraser() {
+            isErasing = !isErasing;
+            const btn = document.getElementById('draw-eraser-btn');
+            if (isErasing) {
+                btn.classList.add('bg-peach-500', 'text-white');
+                btn.classList.remove('bg-slate-100');
+            } else {
+                btn.classList.remove('bg-peach-500', 'text-white');
+                btn.classList.add('bg-slate-100');
+            }
+        }
+
+        function initBookDrawingCanvas(savedDataUrl) {
+            const canvas = document.getElementById('book-draw-canvas');
+            const surface = document.getElementById('book-page-surface');
+            canvas.width = surface.clientWidth || 720;
+            canvas.height = surface.clientHeight || 460;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawHistory = [];
+
+            if (savedDataUrl) {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    drawHistory.push(canvas.toDataURL());
+                };
+                img.src = savedDataUrl;
+            } else {
+                drawHistory.push(canvas.toDataURL());
+            }
+
+            // Event Mouse & Touch untuk Menggambar
+            canvas.onpointerdown = (e) => {
+                if (currentBookTool !== 'draw') return;
+                isDrawingCanvas = true;
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+                const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            };
+
+            canvas.onpointermove = (e) => {
+                if (!isDrawingCanvas || currentBookTool !== 'draw') return;
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+                const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                if (isErasing) {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineWidth = 20;
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = document.getElementById('draw-color').value;
+                    ctx.lineWidth = parseInt(document.getElementById('draw-size').value) || 4;
+                }
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            };
+
+            canvas.onpointerup = () => {
+                if (!isDrawingCanvas) return;
+                isDrawingCanvas = false;
+                ctx.globalCompositeOperation = 'source-over';
+                const dataUrl = canvas.toDataURL();
+                drawHistory.push(dataUrl);
+                if (drawHistory.length > 20) drawHistory.shift();
+                saveBookPageDrawing(dataUrl);
+            };
+        }
+
+        function saveBookPageDrawing(dataUrl) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            note.pages[activeBookPageIndex].drawing = dataUrl;
+            saveAppState();
+        }
+
+        function undoBookDrawing() {
+            const canvas = document.getElementById('book-draw-canvas');
+            const ctx = canvas.getContext('2d');
+            if (drawHistory.length > 1) {
+                drawHistory.pop();
+                const prev = drawHistory[drawHistory.length - 1];
+                const img = new Image();
+                img.onload = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    saveBookPageDrawing(prev);
+                };
+                img.src = prev;
+            } else {
+                clearBookDrawing();
+            }
+        }
+
+        function clearBookDrawing() {
+            const canvas = document.getElementById('book-draw-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawHistory = [canvas.toDataURL()];
+            saveBookPageDrawing('');
+        }
+
+        // Stiker Bawaan & Stiker Kustom dari File Tanpa Kotak Latar
+        function toggleStickerPicker() {
+            document.getElementById('sticker-picker-bar').classList.toggle('hidden');
+        }
+
+        function addEmojiStickerToPage(emoji) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            const page = note.pages[activeBookPageIndex];
+            if (!page.stickers) page.stickers = [];
+            page.stickers.push({
+                id: 'st-' + Date.now(),
+                type: 'emoji',
+                content: emoji,
+                x: 40 + Math.random() * 20,
+                y: 35 + Math.random() * 20,
+                scale: 1.2
+            });
+            saveAppState();
+            renderPageStickers(page);
+            setBookTool('text');
+        }
+
+        async function uploadCustomStickerFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            // Pertahankan transparansi PNG (tanpa kotak latar)
+            const compressed = await compressImageFile(file, 260, 0.85, true);
+            const page = note.pages[activeBookPageIndex];
+            if (!page.stickers) page.stickers = [];
+            page.stickers.push({
+                id: 'st-' + Date.now(),
+                type: 'image',
+                content: compressed,
+                x: 35,
+                y: 30,
+                scale: 1
+            });
+            saveAppState();
+            renderPageStickers(page);
+            setBookTool('text');
+            showToast('✨ Stiker kustom ditambahkan! Geser posisinya sesuka hati.');
+        }
+
+        function renderPageStickers(page) {
+            const layer = document.getElementById('book-stickers-layer');
+            const stickers = page.stickers || [];
+            layer.innerHTML = stickers.map((st, idx) => {
+                const inner = st.type === 'image'
+                    ? `<img src="${st.content}" alt="sticker" class="w-24 h-24 object-contain pointer-events-none select-none drop-shadow-md">`
+                    : `<span class="text-4xl select-none drop-shadow-xs">${st.content}</span>`;
+
+                return `
+                <div data-idx="${idx}" style="left:${st.x}%; top:${st.y}%; transform: translate(-50%, -50%) scale(${st.scale || 1});" class="sticker-item group/st absolute pointer-events-auto inline-flex items-center justify-center">
+                    ${inner}
+                    <!-- Kontrol Stiker (Perbesar, Perkecil, Hapus) saat hover/aktif -->
+                    <div class="opacity-0 group-hover/st:opacity-100 transition-opacity absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-slate-900/85 text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold shadow-md">
+                        <button type="button" onclick="scaleSticker(${idx}, -0.15)" class="px-1 hover:text-amber-300 cursor-pointer">−</button>
+                        <button type="button" onclick="scaleSticker(${idx}, 0.15)" class="px-1 hover:text-amber-300 cursor-pointer">+</button>
+                        <button type="button" onclick="removeSticker(${idx})" class="px-1 text-rose-300 hover:text-rose-400 cursor-pointer">✕</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Drag & Drop Stiker (Mouse & Touch)
+            layer.querySelectorAll('.sticker-item').forEach(el => {
+                el.onpointerdown = (e) => {
+                    if (e.target.tagName === 'BUTTON') return;
+                    e.stopPropagation();
+                    const idx = parseInt(el.dataset.idx);
+                    const rect = layer.getBoundingClientRect();
+
+                    function onMove(ev) {
+                        const newX = Math.min(95, Math.max(5, ((ev.clientX - rect.left) / rect.width) * 100));
+                        const newY = Math.min(92, Math.max(8, ((ev.clientY - rect.top) / rect.height) * 100));
+                        el.style.left = `${newX}%`;
+                        el.style.top = `${newY}%`;
+                        stickers[idx].x = newX;
+                        stickers[idx].y = newY;
+                    }
+
+                    function onUp() {
+                        window.removeEventListener('pointermove', onMove);
+                        window.removeEventListener('pointerup', onUp);
+                        saveAppState();
+                    }
+
+                    window.addEventListener('pointermove', onMove);
+                    window.addEventListener('pointerup', onUp);
+                };
+            });
+        }
+
+        function scaleSticker(idx, delta) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            const page = note.pages[activeBookPageIndex];
+            const st = page.stickers[idx];
+            st.scale = Math.min(2.6, Math.max(0.5, (st.scale || 1) + delta));
+            saveAppState();
+            renderPageStickers(page);
+        }
+
+        function removeSticker(idx) {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            const page = note.pages[activeBookPageIndex];
+            page.stickers.splice(idx, 1);
+            saveAppState();
+            renderPageStickers(page);
+        }
+
+        // Voice Note (VN) Recorder
+        async function toggleVoiceRecording() {
+            if (isRecordingVN) {
+                stopVoiceRecording();
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data.size > 0) audioChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        const note = appState.notes.find(n => n.id === activeBookId);
+                        if (!note) return;
+                        const mins = String(Math.floor(vnSeconds / 60)).padStart(2, '0');
+                        const secs = String(vnSeconds % 60).padStart(2, '0');
+                        note.pages[activeBookPageIndex].vnData = reader.result;
+                        note.pages[activeBookPageIndex].vnDuration = `${mins}:${secs}`;
+                        saveAppState();
+                        renderActiveBookPage();
+                        showToast('🎙️ Voice Note berhasil disimpan!');
+                    };
+                    reader.readAsDataURL(blob);
+                };
+
+                mediaRecorder.start();
+                isRecordingVN = true;
+                vnSeconds = 0;
+                const btn = document.getElementById('vn-record-btn');
+                const timerEl = document.getElementById('vn-timer');
+                btn.textContent = '⏹️ Stop VN';
+                btn.classList.add('animate-pulse');
+                timerEl.textContent = '00:00';
+                timerEl.classList.remove('hidden');
+
+                vnTimerInterval = setInterval(() => {
+                    vnSeconds++;
+                    const m = String(Math.floor(vnSeconds / 60)).padStart(2, '0');
+                    const s = String(vnSeconds % 60).padStart(2, '0');
+                    timerEl.textContent = `${m}:${s}`;
+                    if (vnSeconds >= 60) stopVoiceRecording(); // Batas 60 detik agar hemat storage
+                }, 1000);
+            } catch (err) {
+                showToast('⚠️ Izin mikrofon tidak tersedia di browser ini.', 'error');
+            }
+        }
+
+        function stopVoiceRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            isRecordingVN = false;
+            clearInterval(vnTimerInterval);
+            const btn = document.getElementById('vn-record-btn');
+            const timerEl = document.getElementById('vn-timer');
+            btn.textContent = '🎙️ Rekam VN';
+            btn.classList.remove('animate-pulse');
+            timerEl.classList.add('hidden');
+        }
+
+        function deleteCurrentPageVN() {
+            const note = appState.notes.find(n => n.id === activeBookId);
+            if (!note) return;
+            note.pages[activeBookPageIndex].vnData = '';
+            note.pages[activeBookPageIndex].vnDuration = '';
+            saveAppState();
+            renderActiveBookPage();
+            showToast('Voice Note dihapus.');
+        }
+
+        // ==================== HALAMAN 5: REKAP & STATISTIK TONTONAN ====================
+        function setStatsScope(scope) {
+            appState.statsScope = scope;
+            saveAppState();
+            renderStatsPage();
+        }
+
+        function renderStatsPage() {
+            const watchedBtn = document.getElementById('stats-scope-watched');
+            const compBtn = document.getElementById('stats-scope-completed');
+
+            if (appState.statsScope === 'watched') {
+                watchedBtn.classList.add('bg-mint-500', 'text-white');
+                watchedBtn.classList.remove('text-slate-600');
+                compBtn.classList.remove('bg-mint-500', 'text-white');
+                compBtn.classList.add('text-slate-600');
+            } else {
+                compBtn.classList.add('bg-mint-500', 'text-white');
+                compBtn.classList.remove('text-slate-600');
+                watchedBtn.classList.remove('bg-mint-500', 'text-white');
+                watchedBtn.classList.add('text-slate-600');
+            }
+
+            const targetDramas = appState.dramas.filter(d => {
+                if (appState.statsScope === 'completed') return d.status === 'Sudah Selesai';
+                return d.status === 'Sudah Selesai' || d.status === 'Sedang Ditonton';
+            });
+
+            // 1. Total Drama
+            document.getElementById('stat-total-dramas').textContent = `${targetDramas.length} Drama`;
+            document.getElementById('stat-scope-desc').textContent = appState.statsScope === 'completed'
+                ? 'Khusus drama dengan status Sudah Selesai'
+                : 'Berdasarkan status Sudah Selesai & Sedang Ditonton';
+
+            // 2. Total Jam Nonton (konsisten Jam & Menit)
+            let totalMinutes = 0;
+            targetDramas.forEach(d => {
+                totalMinutes += (parseInt(d.durationHours) || 0) * 60 + (parseInt(d.durationMinutes) || 0);
+            });
+            const hours = Math.floor(totalMinutes / 60);
+            const mins = totalMinutes % 60;
+            document.getElementById('stat-total-hours').textContent = `${hours} Jam ${mins} Menit`;
+
+            // 3. Rata-Rata Rating
+            const ratedDramas = targetDramas.filter(d => parseFloat(d.rating) > 0);
+            const avgRating = ratedDramas.length > 0
+                ? ratedDramas.reduce((acc, d) => acc + parseFloat(d.rating), 0) / ratedDramas.length
+                : 0;
+            document.getElementById('stat-avg-rating').textContent = avgRating.toFixed(1);
+            document.getElementById('stat-rated-count').textContent = `Dari ${ratedDramas.length} drama yang sudah diberi rating`;
+
+            // 4. Top 3 Aktor & Aktris Favorit (Normalisasi nama huruf kecil & spasi)
+            const actorMap = new Map();
+            targetDramas.forEach(d => {
+                (d.cast || []).forEach(c => {
+                    const cleanName = (c.name || '').trim().replace(/\s+/g, ' ');
+                    if (!cleanName) return;
+                    const normKey = cleanName.toLowerCase();
+                    if (!actorMap.has(normKey)) {
+                        actorMap.set(normKey, { displayName: cleanName, count: 0, photo: c.photo || '' });
+                    }
+                    const entry = actorMap.get(normKey);
+                    entry.count += 1;
+                    if (!entry.photo && c.photo) entry.photo = c.photo;
+                });
+            });
+
+            const topActors = Array.from(actorMap.values())
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 3);
+
+            const actorsContainer = document.getElementById('stat-top-actors');
+            if (topActors.length === 0) {
+                actorsContainer.innerHTML = `<p class="text-xs text-slate-400 italic py-4">Belum ada data pemain di drama yang ditonton. Tambahkan nama pemain di detail drama Halaman 2!</p>`;
+            } else {
+                const medals = ['🥇', '🥈', '🥉'];
+                actorsContainer.innerHTML = topActors.map((actor, idx) => `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-warm border border-peach-100">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl shrink-0">${medals[idx]}</span>
+                            <img src="${actor.photo || createActorAvatarSvg(actor.displayName, '#FF8A65')}" alt="${actor.displayName}" class="w-12 h-12 rounded-2xl object-cover border border-white shadow-xs shrink-0">
+                            <div class="min-w-0">
+                                <p class="font-display font-bold text-base text-slate-800 truncate">${actor.displayName}</p>
+                                <p class="text-xs text-slate-500">Muncul di ${actor.count} drama tontonanmu</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-peach-100 text-peach-700 text-xs font-bold shrink-0">${actor.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 5. Persentase Genre (Kelompokkan ke 'Lainnya' jika > 6 genre)
+            const genreCountMap = new Map();
+            let totalGenreTags = 0;
+            targetDramas.forEach(d => {
+                (d.genres || []).forEach(g => {
+                    const clean = g.trim();
+                    if (!clean) return;
+                    const key = clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+                    genreCountMap.set(key, (genreCountMap.get(key) || 0) + 1);
+                    totalGenreTags++;
+                });
+            });
+
+            const genreContainer = document.getElementById('stat-genre-distribution');
+            if (totalGenreTags === 0) {
+                genreContainer.innerHTML = `<p class="text-xs text-slate-400 italic py-4">Belum ada data genre. Tambahkan genre pada drama di Halaman 2!</p>`;
+                return;
+            }
+
+            let sortedGenres = Array.from(genreCountMap.entries())
+                .map(([name, count]) => ({ name, count }))
+                .sort((a, b) => b.count - a.count);
+
+            if (sortedGenres.length > 6) {
+                const topFive = sortedGenres.slice(0, 5);
+                const othersCount = sortedGenres.slice(5).reduce((sum, item) => sum + item.count, 0);
+                sortedGenres = [...topFive, { name: 'Lainnya', count: othersCount }];
+            }
+
+            const barColors = ['bg-peach-500', 'bg-mint-500', 'bg-lavender-500', 'bg-amber-400', 'bg-sky-500', 'bg-slate-400'];
+
+            genreContainer.innerHTML = sortedGenres.map((item, idx) => {
+                const pct = ((item.count / totalGenreTags) * 100).toFixed(1);
+                const color = barColors[idx % barColors.length];
+                return `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-bold">
+                            <span class="text-slate-700">${item.name} <span class="text-slate-400 font-normal">(${item.count} drama)</span></span>
+                            <span class="text-slate-800">${pct}%</span>
+                        </div>
+                        <div class="w-full h-3 bg-warm rounded-full overflow-hidden border border-slate-100">
+                            <div class="h-full ${color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== INISIALISASI SAAT HALAMAN DIMUAT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            navigateTo(appState.currentPage || 1);
+        });
+    </script>
+</body>
+</html>
